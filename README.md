@@ -83,3 +83,24 @@ ACS, sorgenti, deumidificatori, contatori energia, calendari, ingressi).
 - Valore grezzo `32769` = sensore non collegato → entità *non disponibile*.
 - `readonly`: per default i setpoint sono scrivibili; il portale Setecna accetta
   i comandi via `putmprop`.
+
+## Test
+I test usano [pytest-homeassistant-custom-component](https://github.com/MatthewFlamm/pytest-homeassistant-custom-component)
+(Home Assistant 2026.2.3) e un'istantanea reale di `getres` in `tests/fixtures/getres.json`:
+decodifica dei valori, curve dei circuiti, orologi e calendario, client s5a.eu e setup
+completo dell'integrazione con il portale simulato (nessuna connessione reale).
+
+```bash
+uv venv .venv --python 3.13
+uv pip install --python .venv --no-deps -r requirements_test.txt
+.venv/bin/python -m pytest -q        # Windows: .venv\Scripts\python.exe -m pytest -q -p no:logging
+```
+
+Su **Windows** Home Assistant importa moduli che esistono solo su Linux (`fcntl`, `resource`)
+e `lru-dict`, che richiede un compilatore C. In `tests/stubs` ci sono dei sostituti minimi:
+vanno resi visibili prima che pytest carichi il plugin, con un file `.pth` nella venv
+(`--no-deps` serve proprio a non compilare `lru-dict`):
+
+```powershell
+(Resolve-Path tests\stubs).Path | Out-File -Encoding ascii .venv\Lib\site-packages\setecna_test_stubs.pth
+```
