@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from .circuits import d10, e10
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .params import build_param_map, zone_label
 
@@ -35,13 +36,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
     zones = sorted({p.zone for p in pmap.values() if p.zone and f"Z{p.zone}_ZONE_SET" in pmap})
     has_rh = {z: f"Z{z}_RH" in pmap for z in zones}
     add(SetecnaZoneClimate(coord, sid, z, has_rh[z]) for z in zones)
-
-
-def _t10(raw):
-    try:
-        return round(int(raw) / 10, 1)
-    except (TypeError, ValueError):
-        return None
 
 
 class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
@@ -93,23 +87,23 @@ class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
     # --- read ---
     @property
     def current_temperature(self):
-        return _t10(self._d.get(self._k("TEMP")))
+        return d10(self._d.get(self._k("TEMP")))
 
     @property
     def current_humidity(self):
-        return _t10(self._d.get(self._k("RH"))) if self._has_rh else None
+        return d10(self._d.get(self._k("RH"))) if self._has_rh else None
 
     @property
     def target_humidity(self):
-        return _t10(self._d.get(self._k("SET_RH"))) if self._has_rh else None
+        return d10(self._d.get(self._k("SET_RH"))) if self._has_rh else None
 
     @property
     def target_temperature_low(self):
-        return _t10(self._d.get(self._low_key))
+        return d10(self._d.get(self._low_key))
 
     @property
     def target_temperature_high(self):
-        return _t10(self._d.get(self._high_key))
+        return d10(self._d.get(self._high_key))
 
     @property
     def hvac_mode(self):
@@ -135,7 +129,7 @@ class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
         i = self._deum_index
         if i <= 0 or self._d.get(f"D{i}_OUTPUT_DEUM") != "1":
             return False
-        rh, set_rh = _t10(self._d.get(self._k("RH"))), _t10(self._d.get(self._k("SET_RH")))
+        rh, set_rh = d10(self._d.get(self._k("RH"))), d10(self._d.get(self._k("SET_RH")))
         return rh is not None and set_rh is not None and rh > set_rh
 
     @property
@@ -169,13 +163,13 @@ class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
         low = kwargs.get("target_temp_low")
         high = kwargs.get("target_temp_high")
         if low is not None:
-            await self._push(self._low_key, str(int(round(low * 10))))
+            await self._push(self._low_key, e10(low))
         if high is not None:
-            await self._push(self._high_key, str(int(round(high * 10))))
+            await self._push(self._high_key, e10(high))
 
     async def async_set_humidity(self, humidity: int) -> None:
         if self._has_rh:
-            await self._push(self._k("SET_RH"), str(int(round(humidity * 10))))
+            await self._push(self._k("SET_RH"), e10(humidity))
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         await self._push(self._k("FORCING"), _PRESET_TO_FORCING.get(preset_mode, "0"))

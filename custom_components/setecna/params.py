@@ -369,8 +369,7 @@ def command_value(p: ParamDef, value) -> str:
     if t == "div10":
         return str(int(round(float(value) * 10)))
     if t == "sdiv10":
-        v = int(round(float(value) * 10))
-        return str(v + 65536 if v < 0 else v)  # int16 in complemento a due, come il portale
+        return circ.e10(value)
     if t == "mul10":
         return str(int(float(value) / 10))
     return str(value)

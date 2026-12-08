@@ -1,6 +1,8 @@
 """Client s5a.eu: parsing di getres, aggiornamenti incrementali e re-login."""
+import asyncio
 from unittest.mock import AsyncMock
 
+import aiohttp
 import pytest
 
 from homeassistant.core import HomeAssistant
@@ -66,3 +68,70 @@ async def test_fetch_relogin_fails(hass: HomeAssistant, aioclient_mock) -> None:
 ])
 def test_parse_ts(value, expected):
     assert SetecnaClient._parse_ts(value) == expected
+
+
+# ---------------------------------------------------------------- errori e scritture
+PUSH = f"{BASE_URL}/station/{SID}/putmprop"
+
+
+def _responses(*statuses):
+    """side_effect per aioclient_mock: una risposta per chiamata, nell'ordine dato."""
+    from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMockResponse
+
+    queue = list(statuses)
+
+    async def _next(method, url, data):
+        return AiohttpClientMockResponse(method, url, status=queue.pop(0))
+    return _next
+
+
+async def test_fetch_network_error(hass: HomeAssistant, aioclient_mock) -> None:
+    """Errori di rete → SetecnaApiError (il coordinator lo trasforma in UpdateFailed)."""
+    aioclient_mock.get(GETRES + "?timestamp=", exc=aiohttp.ClientConnectionError("down"))
+    c = _client(hass)
+    c.login = AsyncMock()
+    with pytest.raises(SetecnaApiError):
+        await c.fetch()
+
+
+async def test_login_timeout(hass: HomeAssistant, aioclient_mock) -> None:
+    aioclient_mock.get(f"{BASE_URL}/login", exc=asyncio.TimeoutError())
+    with pytest.raises(SetecnaApiError):
+        await _client(hass).login()
+
+
+async def test_push_ok(hass: HomeAssistant, aioclient_mock) -> None:
+    aioclient_mock.get(PUSH, status=200)
+    c = _client(hass)
+    c.login = AsyncMock()
+    await c.push("Z1_SET_CW", "215")
+    url = aioclient_mock.mock_calls[-1][1]
+    assert url.query["p0"] == "Z1_SET_CW" and url.query["nb0"] == "215"
+    assert c.login.await_count == 1
+
+
+async def test_push_relogin_when_session_expired(hass: HomeAssistant, aioclient_mock) -> None:
+    """Sessione scaduta durante una scrittura: re-login e il comando viene ripetuto."""
+    aioclient_mock.get(PUSH, side_effect=_responses(419, 200))
+    c = _client(hass)
+    c.login = AsyncMock()
+    await c.push("Z1_SET_CW", "215")
+    assert c.login.await_count == 2  # login iniziale + re-login
+    assert aioclient_mock.call_count == 2
+
+
+async def test_push_rejected_after_relogin(hass: HomeAssistant, aioclient_mock) -> None:
+    aioclient_mock.get(PUSH, side_effect=_responses(401, 401))
+    c = _client(hass)
+    c.login = AsyncMock()
+    with pytest.raises(SetecnaApiError):
+        await c.push("Z1_SET_CW", "215")
+
+
+async def test_push_server_error(hass: HomeAssistant, aioclient_mock) -> None:
+    aioclient_mock.get(PUSH, status=500)
+    c = _client(hass)
+    c.login = AsyncMock()
+    with pytest.raises(SetecnaApiError):
+        await c.push("Z1_SET_CW", "215")
+    assert c.login.await_count == 1  # un errore del server non è una sessione scaduta

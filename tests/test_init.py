@@ -1,39 +1,10 @@
 """Setup completo dell'integrazione in Home Assistant con il portale simulato."""
-from unittest.mock import AsyncMock, patch
-
-import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.setecna.const import DOMAIN
-from .common import load_raw
-
-SID = "TGREG_TEST"
-
-
-@pytest.fixture
-def portal():
-    """SetecnaClient finto: login ok, fetch = istantanea reale, push registrate."""
-    raw = load_raw()
-    raw["LAST_UPDATE"] = "2026-12-03T15:31:00+01:00"
-    with patch("custom_components.setecna.api.SetecnaClient.login", AsyncMock()), \
-         patch("custom_components.setecna.api.SetecnaClient.async_refresh_station", AsyncMock()), \
-         patch("custom_components.setecna.api.SetecnaClient.fetch",
-               AsyncMock(side_effect=lambda: dict(raw))), \
-         patch("custom_components.setecna.api.SetecnaClient.push", AsyncMock()) as push:
-        yield raw, push
-
-
-async def _setup(hass: HomeAssistant) -> MockConfigEntry:
-    entry = MockConfigEntry(domain=DOMAIN, unique_id=SID, title=f"Setecna {SID}",
-                            data={"system_id": SID, "username": "u@example.com", "password": "x"})
-    entry.add_to_hass(hass)
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    return entry
+from .common import SID, setup_integration as _setup
 
 
 def _eid(hass, platform, key):

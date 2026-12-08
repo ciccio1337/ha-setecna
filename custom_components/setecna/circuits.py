@@ -51,6 +51,12 @@ def d10(raw) -> float | None:
     return None if v is None else round(v / 10, 1)
 
 
+def e10(value) -> str:
+    """Inverso di d10: decimi con segno, int16 in complemento a due come il portale."""
+    v = int(round(float(value) * 10))
+    return str(v + 65536 if v < 0 else v)
+
+
 def circuits_present(raw: dict) -> list[int]:
     return [i for i in range(1, 9) if raw.get(f"C{i}_XREF", "0") not in ("0", "", None)]
 

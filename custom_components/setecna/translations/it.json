@@ -9,6 +9,14 @@
           "username": "Email",
           "password": "Password"
         }
+      },
+      "reauth_confirm": {
+        "title": "Setecna REG: nuove credenziali",
+        "description": "Il portale s5a.eu non accetta più le credenziali salvate per {system_id}. Inserisci quelle attuali.",
+        "data": {
+          "username": "Email",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -17,7 +25,8 @@
       "unknown": "Errore imprevisto"
     },
     "abort": {
-      "already_configured": "Questo sistema è già configurato"
+      "already_configured": "Questo sistema è già configurato",
+      "reauth_successful": "Credenziali aggiornate"
     }
   }
 }
