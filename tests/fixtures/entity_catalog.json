@@ -7490,1918 +7490,1918 @@
  },
  "presentation": {
   "ACS_MAIN_OUTPUT": {
-   "entity_id": "binary_sensor.dhw_state",
-   "name": "DHW state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_dhw_state",
+   "name": "Setecna TGREG_TEST DHW state",
    "icon": null
   },
   "ACS_SET_COMFORT": {
-   "entity_id": "number.dhw_comfort_setpoint",
-   "name": "DHW comfort setpoint",
+   "entity_id": "number.setecna_tgreg_test_dhw_comfort_setpoint",
+   "name": "Setecna TGREG_TEST DHW comfort setpoint",
    "icon": null
   },
   "ACS_SET_DELTA": {
-   "entity_id": "number.dhw_second_stage_deviation",
-   "name": "DHW second stage deviation",
+   "entity_id": "number.setecna_tgreg_test_dhw_second_stage_deviation",
+   "name": "Setecna TGREG_TEST DHW second stage deviation",
    "icon": null
   },
   "ACS_SET_ECONOMY": {
-   "entity_id": "number.dhw_economy_setpoint",
-   "name": "DHW economy setpoint",
+   "entity_id": "number.setecna_tgreg_test_dhw_economy_setpoint",
+   "name": "Setecna TGREG_TEST DHW economy setpoint",
    "icon": null
   },
   "ACS_SET_HYST": {
-   "entity_id": "number.dhw_setpoint_hysteresis",
-   "name": "DHW setpoint hysteresis",
+   "entity_id": "number.setecna_tgreg_test_dhw_setpoint_hysteresis",
+   "name": "Setecna TGREG_TEST DHW setpoint hysteresis",
    "icon": null
   },
   "C1_CCSC_10": {
-   "entity_id": "number.circuito_deu_curva_estate_comfort_esterna_10",
-   "name": "Circuito Deu curva estate comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Deu summer comfort curve outdoor +10",
    "icon": null
   },
   "C1_CCSC_20": {
-   "entity_id": "number.circuito_deu_curva_estate_comfort_esterna_20",
-   "name": "Circuito Deu curva estate comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Deu summer comfort curve outdoor +20",
    "icon": null
   },
   "C1_CCSC_30": {
-   "entity_id": "number.circuito_deu_curva_estate_comfort_esterna_30",
-   "name": "Circuito Deu curva estate comfort esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_comfort_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Deu summer comfort curve outdoor +30",
    "icon": null
   },
   "C1_CCSC_40": {
-   "entity_id": "number.circuito_deu_curva_estate_comfort_esterna_40",
-   "name": "Circuito Deu curva estate comfort esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_comfort_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Deu summer comfort curve outdoor +40",
    "icon": null
   },
   "C1_CCSE_10": {
-   "entity_id": "number.circuito_deu_curva_estate_economy_esterna_10",
-   "name": "Circuito Deu curva estate economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Deu summer economy curve outdoor +10",
    "icon": null
   },
   "C1_CCSE_20": {
-   "entity_id": "number.circuito_deu_curva_estate_economy_esterna_20",
-   "name": "Circuito Deu curva estate economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Deu summer economy curve outdoor +20",
    "icon": null
   },
   "C1_CCSE_30": {
-   "entity_id": "number.circuito_deu_curva_estate_economy_esterna_30",
-   "name": "Circuito Deu curva estate economy esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_economy_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Deu summer economy curve outdoor +30",
    "icon": null
   },
   "C1_CCSE_40": {
-   "entity_id": "number.circuito_deu_curva_estate_economy_esterna_40",
-   "name": "Circuito Deu curva estate economy esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_economy_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Deu summer economy curve outdoor +40",
    "icon": null
   },
   "C1_CCS_TYPE": {
-   "entity_id": "sensor.circuito_deu_regolazione_estiva",
-   "name": "Circuito Deu regolazione estiva",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_summer_regulation",
+   "name": "Setecna TGREG_TEST Circuit Deu summer regulation",
    "icon": null
   },
   "C1_CCWC_0": {
-   "entity_id": "number.circuito_deu_curva_inverno_comfort_esterna_0",
-   "name": "Circuito Deu curva inverno comfort esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_comfort_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Deu winter comfort curve outdoor +0",
    "icon": null
   },
   "C1_CCWC_10": {
-   "entity_id": "number.circuito_deu_curva_inverno_comfort_esterna_10",
-   "name": "Circuito Deu curva inverno comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Deu winter comfort curve outdoor +10",
    "icon": null
   },
   "C1_CCWC_20": {
-   "entity_id": "number.circuito_deu_curva_inverno_comfort_esterna_20",
-   "name": "Circuito Deu curva inverno comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Deu winter comfort curve outdoor +20",
    "icon": null
   },
   "C1_CCWC_M": {
-   "entity_id": "number.circuito_deu_curva_inverno_comfort_esterna_10_punto_fisso",
-   "name": "Circuito Deu curva inverno comfort esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_comfort_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Deu winter comfort curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C1_CCWE_0": {
-   "entity_id": "number.circuito_deu_curva_inverno_economy_esterna_0",
-   "name": "Circuito Deu curva inverno economy esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_economy_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Deu winter economy curve outdoor +0",
    "icon": null
   },
   "C1_CCWE_10": {
-   "entity_id": "number.circuito_deu_curva_inverno_economy_esterna_10",
-   "name": "Circuito Deu curva inverno economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Deu winter economy curve outdoor +10",
    "icon": null
   },
   "C1_CCWE_20": {
-   "entity_id": "number.circuito_deu_curva_inverno_economy_esterna_20",
-   "name": "Circuito Deu curva inverno economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Deu winter economy curve outdoor +20",
    "icon": null
   },
   "C1_CCWE_M": {
-   "entity_id": "number.circuito_deu_curva_inverno_economy_esterna_10_punto_fisso",
-   "name": "Circuito Deu curva inverno economy esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_economy_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Deu winter economy curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C1_CCW_TYPE": {
-   "entity_id": "sensor.circuito_deu_regolazione_invernale",
-   "name": "Circuito Deu regolazione invernale",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_winter_regulation",
+   "name": "Setecna TGREG_TEST Circuit Deu winter regulation",
    "icon": null
   },
   "C1_MODE": {
-   "entity_id": "sensor.circuito_deu_modo",
-   "name": "Circuito Deu modo",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_mode",
+   "name": "Setecna TGREG_TEST Circuit Deu mode",
    "icon": null
   },
   "C1_OUTPUT": {
-   "entity_id": "sensor.circuito_deu_apertura_valvola",
-   "name": "Circuito Deu apertura valvola",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_valve_opening",
+   "name": "Setecna TGREG_TEST Circuit Deu valve opening",
    "icon": null
   },
   "C1_SET": {
-   "entity_id": "sensor.circuito_deu_set_mandata",
-   "name": "Circuito Deu set mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_flow_setpoint",
+   "name": "Setecna TGREG_TEST Circuit Deu flow setpoint",
    "icon": null
   },
   "C1_SUMMER_CORR": {
-   "entity_id": "number.circuito_deu_correzione_estate",
-   "name": "Circuito Deu correzione estate",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_summer_correction",
+   "name": "Setecna TGREG_TEST Circuit Deu summer correction",
    "icon": null
   },
   "C1_TEMP": {
-   "entity_id": "sensor.circuito_deu_temperatura_mandata",
-   "name": "Circuito Deu temperatura mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_deu_flow_temperature",
+   "name": "Setecna TGREG_TEST Circuit Deu flow temperature",
    "icon": null
   },
   "C1_WINTER_CORR": {
-   "entity_id": "number.circuito_deu_correzione_inverno",
-   "name": "Circuito Deu correzione inverno",
+   "entity_id": "number.setecna_tgreg_test_circuit_deu_winter_correction",
+   "name": "Setecna TGREG_TEST Circuit Deu winter correction",
    "icon": null
   },
   "C2_CCSC_10": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_comfort_esterna_10",
-   "name": "Circuito Piano Primo curva estate comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer comfort curve outdoor +10",
    "icon": null
   },
   "C2_CCSC_20": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_comfort_esterna_20",
-   "name": "Circuito Piano Primo curva estate comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer comfort curve outdoor +20",
    "icon": null
   },
   "C2_CCSC_30": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_comfort_esterna_30",
-   "name": "Circuito Piano Primo curva estate comfort esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_comfort_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer comfort curve outdoor +30",
    "icon": null
   },
   "C2_CCSC_40": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_comfort_esterna_40",
-   "name": "Circuito Piano Primo curva estate comfort esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_comfort_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer comfort curve outdoor +40",
    "icon": null
   },
   "C2_CCSE_10": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_economy_esterna_10",
-   "name": "Circuito Piano Primo curva estate economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer economy curve outdoor +10",
    "icon": null
   },
   "C2_CCSE_20": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_economy_esterna_20",
-   "name": "Circuito Piano Primo curva estate economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer economy curve outdoor +20",
    "icon": null
   },
   "C2_CCSE_30": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_economy_esterna_30",
-   "name": "Circuito Piano Primo curva estate economy esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_economy_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer economy curve outdoor +30",
    "icon": null
   },
   "C2_CCSE_40": {
-   "entity_id": "number.circuito_piano_primo_curva_estate_economy_esterna_40",
-   "name": "Circuito Piano Primo curva estate economy esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_economy_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer economy curve outdoor +40",
    "icon": null
   },
   "C2_CCS_TYPE": {
-   "entity_id": "sensor.circuito_piano_primo_regolazione_estiva",
-   "name": "Circuito Piano Primo regolazione estiva",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_summer_regulation",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer regulation",
    "icon": null
   },
   "C2_CCWC_0": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_comfort_esterna_0",
-   "name": "Circuito Piano Primo curva inverno comfort esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_comfort_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter comfort curve outdoor +0",
    "icon": null
   },
   "C2_CCWC_10": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_comfort_esterna_10",
-   "name": "Circuito Piano Primo curva inverno comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter comfort curve outdoor +10",
    "icon": null
   },
   "C2_CCWC_20": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_comfort_esterna_20",
-   "name": "Circuito Piano Primo curva inverno comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter comfort curve outdoor +20",
    "icon": null
   },
   "C2_CCWC_M": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_comfort_esterna_10_punto_fisso",
-   "name": "Circuito Piano Primo curva inverno comfort esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_comfort_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter comfort curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C2_CCWE_0": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_economy_esterna_0",
-   "name": "Circuito Piano Primo curva inverno economy esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_economy_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter economy curve outdoor +0",
    "icon": null
   },
   "C2_CCWE_10": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_economy_esterna_10",
-   "name": "Circuito Piano Primo curva inverno economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter economy curve outdoor +10",
    "icon": null
   },
   "C2_CCWE_20": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_economy_esterna_20",
-   "name": "Circuito Piano Primo curva inverno economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter economy curve outdoor +20",
    "icon": null
   },
   "C2_CCWE_M": {
-   "entity_id": "number.circuito_piano_primo_curva_inverno_economy_esterna_10_punto_fisso",
-   "name": "Circuito Piano Primo curva inverno economy esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_economy_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter economy curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C2_CCW_TYPE": {
-   "entity_id": "sensor.circuito_piano_primo_regolazione_invernale",
-   "name": "Circuito Piano Primo regolazione invernale",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_winter_regulation",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter regulation",
    "icon": null
   },
   "C2_MODE": {
-   "entity_id": "sensor.circuito_piano_primo_modo",
-   "name": "Circuito Piano Primo modo",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_mode",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo mode",
    "icon": null
   },
   "C2_OUTPUT": {
-   "entity_id": "sensor.circuito_piano_primo_apertura_valvola",
-   "name": "Circuito Piano Primo apertura valvola",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_valve_opening",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo valve opening",
    "icon": null
   },
   "C2_SET": {
-   "entity_id": "sensor.circuito_piano_primo_set_mandata",
-   "name": "Circuito Piano Primo set mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_flow_setpoint",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo flow setpoint",
    "icon": null
   },
   "C2_SUMMER_CORR": {
-   "entity_id": "number.circuito_piano_primo_correzione_estate",
-   "name": "Circuito Piano Primo correzione estate",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_summer_correction",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo summer correction",
    "icon": null
   },
   "C2_TEMP": {
-   "entity_id": "sensor.circuito_piano_primo_temperatura_mandata",
-   "name": "Circuito Piano Primo temperatura mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_piano_primo_flow_temperature",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo flow temperature",
    "icon": null
   },
   "C2_WINTER_CORR": {
-   "entity_id": "number.circuito_piano_primo_correzione_inverno",
-   "name": "Circuito Piano Primo correzione inverno",
+   "entity_id": "number.setecna_tgreg_test_circuit_piano_primo_winter_correction",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo winter correction",
    "icon": null
   },
   "C3_CCSC_10": {
-   "entity_id": "number.circuito_studio_curva_estate_comfort_esterna_10",
-   "name": "Circuito Studio curva estate comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Studio summer comfort curve outdoor +10",
    "icon": null
   },
   "C3_CCSC_20": {
-   "entity_id": "number.circuito_studio_curva_estate_comfort_esterna_20",
-   "name": "Circuito Studio curva estate comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Studio summer comfort curve outdoor +20",
    "icon": null
   },
   "C3_CCSC_30": {
-   "entity_id": "number.circuito_studio_curva_estate_comfort_esterna_30",
-   "name": "Circuito Studio curva estate comfort esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_comfort_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Studio summer comfort curve outdoor +30",
    "icon": null
   },
   "C3_CCSC_40": {
-   "entity_id": "number.circuito_studio_curva_estate_comfort_esterna_40",
-   "name": "Circuito Studio curva estate comfort esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_comfort_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Studio summer comfort curve outdoor +40",
    "icon": null
   },
   "C3_CCSE_10": {
-   "entity_id": "number.circuito_studio_curva_estate_economy_esterna_10",
-   "name": "Circuito Studio curva estate economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Studio summer economy curve outdoor +10",
    "icon": null
   },
   "C3_CCSE_20": {
-   "entity_id": "number.circuito_studio_curva_estate_economy_esterna_20",
-   "name": "Circuito Studio curva estate economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Studio summer economy curve outdoor +20",
    "icon": null
   },
   "C3_CCSE_30": {
-   "entity_id": "number.circuito_studio_curva_estate_economy_esterna_30",
-   "name": "Circuito Studio curva estate economy esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_economy_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Studio summer economy curve outdoor +30",
    "icon": null
   },
   "C3_CCSE_40": {
-   "entity_id": "number.circuito_studio_curva_estate_economy_esterna_40",
-   "name": "Circuito Studio curva estate economy esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_economy_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Studio summer economy curve outdoor +40",
    "icon": null
   },
   "C3_CCS_TYPE": {
-   "entity_id": "sensor.circuito_studio_regolazione_estiva",
-   "name": "Circuito Studio regolazione estiva",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_summer_regulation",
+   "name": "Setecna TGREG_TEST Circuit Studio summer regulation",
    "icon": null
   },
   "C3_CCWC_0": {
-   "entity_id": "number.circuito_studio_curva_inverno_comfort_esterna_0",
-   "name": "Circuito Studio curva inverno comfort esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_comfort_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Studio winter comfort curve outdoor +0",
    "icon": null
   },
   "C3_CCWC_10": {
-   "entity_id": "number.circuito_studio_curva_inverno_comfort_esterna_10",
-   "name": "Circuito Studio curva inverno comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Studio winter comfort curve outdoor +10",
    "icon": null
   },
   "C3_CCWC_20": {
-   "entity_id": "number.circuito_studio_curva_inverno_comfort_esterna_20",
-   "name": "Circuito Studio curva inverno comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Studio winter comfort curve outdoor +20",
    "icon": null
   },
   "C3_CCWC_M": {
-   "entity_id": "number.circuito_studio_curva_inverno_comfort_esterna_10_punto_fisso",
-   "name": "Circuito Studio curva inverno comfort esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_comfort_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Studio winter comfort curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C3_CCWE_0": {
-   "entity_id": "number.circuito_studio_curva_inverno_economy_esterna_0",
-   "name": "Circuito Studio curva inverno economy esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_economy_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Studio winter economy curve outdoor +0",
    "icon": null
   },
   "C3_CCWE_10": {
-   "entity_id": "number.circuito_studio_curva_inverno_economy_esterna_10",
-   "name": "Circuito Studio curva inverno economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Studio winter economy curve outdoor +10",
    "icon": null
   },
   "C3_CCWE_20": {
-   "entity_id": "number.circuito_studio_curva_inverno_economy_esterna_20",
-   "name": "Circuito Studio curva inverno economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Studio winter economy curve outdoor +20",
    "icon": null
   },
   "C3_CCWE_M": {
-   "entity_id": "number.circuito_studio_curva_inverno_economy_esterna_10_punto_fisso",
-   "name": "Circuito Studio curva inverno economy esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_economy_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Studio winter economy curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C3_CCW_TYPE": {
-   "entity_id": "sensor.circuito_studio_regolazione_invernale",
-   "name": "Circuito Studio regolazione invernale",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_winter_regulation",
+   "name": "Setecna TGREG_TEST Circuit Studio winter regulation",
    "icon": null
   },
   "C3_MODE": {
-   "entity_id": "sensor.circuito_studio_modo",
-   "name": "Circuito Studio modo",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_mode",
+   "name": "Setecna TGREG_TEST Circuit Studio mode",
    "icon": null
   },
   "C3_OUTPUT": {
-   "entity_id": "sensor.circuito_studio_apertura_valvola",
-   "name": "Circuito Studio apertura valvola",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_valve_opening",
+   "name": "Setecna TGREG_TEST Circuit Studio valve opening",
    "icon": null
   },
   "C3_SET": {
-   "entity_id": "sensor.circuito_studio_set_mandata",
-   "name": "Circuito Studio set mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_flow_setpoint",
+   "name": "Setecna TGREG_TEST Circuit Studio flow setpoint",
    "icon": null
   },
   "C3_SUMMER_CORR": {
-   "entity_id": "number.circuito_studio_correzione_estate",
-   "name": "Circuito Studio correzione estate",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_summer_correction",
+   "name": "Setecna TGREG_TEST Circuit Studio summer correction",
    "icon": null
   },
   "C3_TEMP": {
-   "entity_id": "sensor.circuito_studio_temperatura_mandata",
-   "name": "Circuito Studio temperatura mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_studio_flow_temperature",
+   "name": "Setecna TGREG_TEST Circuit Studio flow temperature",
    "icon": null
   },
   "C3_WINTER_CORR": {
-   "entity_id": "number.circuito_studio_correzione_inverno",
-   "name": "Circuito Studio correzione inverno",
+   "entity_id": "number.setecna_tgreg_test_circuit_studio_winter_correction",
+   "name": "Setecna TGREG_TEST Circuit Studio winter correction",
    "icon": null
   },
   "C4_CCSC_10": {
-   "entity_id": "number.circuito_fancoil_curva_estate_comfort_esterna_10",
-   "name": "Circuito Fancoil curva estate comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer comfort curve outdoor +10",
    "icon": null
   },
   "C4_CCSC_20": {
-   "entity_id": "number.circuito_fancoil_curva_estate_comfort_esterna_20",
-   "name": "Circuito Fancoil curva estate comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer comfort curve outdoor +20",
    "icon": null
   },
   "C4_CCSC_30": {
-   "entity_id": "number.circuito_fancoil_curva_estate_comfort_esterna_30",
-   "name": "Circuito Fancoil curva estate comfort esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_comfort_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer comfort curve outdoor +30",
    "icon": null
   },
   "C4_CCSC_40": {
-   "entity_id": "number.circuito_fancoil_curva_estate_comfort_esterna_40",
-   "name": "Circuito Fancoil curva estate comfort esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_comfort_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer comfort curve outdoor +40",
    "icon": null
   },
   "C4_CCSE_10": {
-   "entity_id": "number.circuito_fancoil_curva_estate_economy_esterna_10",
-   "name": "Circuito Fancoil curva estate economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer economy curve outdoor +10",
    "icon": null
   },
   "C4_CCSE_20": {
-   "entity_id": "number.circuito_fancoil_curva_estate_economy_esterna_20",
-   "name": "Circuito Fancoil curva estate economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer economy curve outdoor +20",
    "icon": null
   },
   "C4_CCSE_30": {
-   "entity_id": "number.circuito_fancoil_curva_estate_economy_esterna_30",
-   "name": "Circuito Fancoil curva estate economy esterna +30",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_economy_curve_outdoor_30",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer economy curve outdoor +30",
    "icon": null
   },
   "C4_CCSE_40": {
-   "entity_id": "number.circuito_fancoil_curva_estate_economy_esterna_40",
-   "name": "Circuito Fancoil curva estate economy esterna +40",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_economy_curve_outdoor_40",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer economy curve outdoor +40",
    "icon": null
   },
   "C4_CCS_TYPE": {
-   "entity_id": "sensor.circuito_fancoil_regolazione_estiva",
-   "name": "Circuito Fancoil regolazione estiva",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_summer_regulation",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer regulation",
    "icon": null
   },
   "C4_CCWC_0": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_comfort_esterna_0",
-   "name": "Circuito Fancoil curva inverno comfort esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_comfort_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter comfort curve outdoor +0",
    "icon": null
   },
   "C4_CCWC_10": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_comfort_esterna_10",
-   "name": "Circuito Fancoil curva inverno comfort esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_comfort_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter comfort curve outdoor +10",
    "icon": null
   },
   "C4_CCWC_20": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_comfort_esterna_20",
-   "name": "Circuito Fancoil curva inverno comfort esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_comfort_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter comfort curve outdoor +20",
    "icon": null
   },
   "C4_CCWC_M": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_comfort_esterna_10_punto_fisso",
-   "name": "Circuito Fancoil curva inverno comfort esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_comfort_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter comfort curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C4_CCWE_0": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_economy_esterna_0",
-   "name": "Circuito Fancoil curva inverno economy esterna +0",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_economy_curve_outdoor_0",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter economy curve outdoor +0",
    "icon": null
   },
   "C4_CCWE_10": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_economy_esterna_10",
-   "name": "Circuito Fancoil curva inverno economy esterna +10",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_economy_curve_outdoor_10",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter economy curve outdoor +10",
    "icon": null
   },
   "C4_CCWE_20": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_economy_esterna_20",
-   "name": "Circuito Fancoil curva inverno economy esterna +20",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_economy_curve_outdoor_20",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter economy curve outdoor +20",
    "icon": null
   },
   "C4_CCWE_M": {
-   "entity_id": "number.circuito_fancoil_curva_inverno_economy_esterna_10_punto_fisso",
-   "name": "Circuito Fancoil curva inverno economy esterna -10 (punto fisso)",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_economy_curve_outdoor_10_fixed_point",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter economy curve outdoor -10 (fixed point)",
    "icon": null
   },
   "C4_CCW_TYPE": {
-   "entity_id": "sensor.circuito_fancoil_regolazione_invernale",
-   "name": "Circuito Fancoil regolazione invernale",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_winter_regulation",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter regulation",
    "icon": null
   },
   "C4_MODE": {
-   "entity_id": "sensor.circuito_fancoil_modo",
-   "name": "Circuito Fancoil modo",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_mode",
+   "name": "Setecna TGREG_TEST Circuit Fancoil mode",
    "icon": null
   },
   "C4_OUTPUT": {
-   "entity_id": "sensor.circuito_fancoil_apertura_valvola",
-   "name": "Circuito Fancoil apertura valvola",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_valve_opening",
+   "name": "Setecna TGREG_TEST Circuit Fancoil valve opening",
    "icon": null
   },
   "C4_SET": {
-   "entity_id": "sensor.circuito_fancoil_set_mandata",
-   "name": "Circuito Fancoil set mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_flow_setpoint",
+   "name": "Setecna TGREG_TEST Circuit Fancoil flow setpoint",
    "icon": null
   },
   "C4_SUMMER_CORR": {
-   "entity_id": "number.circuito_fancoil_correzione_estate",
-   "name": "Circuito Fancoil correzione estate",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_summer_correction",
+   "name": "Setecna TGREG_TEST Circuit Fancoil summer correction",
    "icon": null
   },
   "C4_TEMP": {
-   "entity_id": "sensor.circuito_fancoil_temperatura_mandata",
-   "name": "Circuito Fancoil temperatura mandata",
+   "entity_id": "sensor.setecna_tgreg_test_circuit_fancoil_flow_temperature",
+   "name": "Setecna TGREG_TEST Circuit Fancoil flow temperature",
    "icon": null
   },
   "C4_WINTER_CORR": {
-   "entity_id": "number.circuito_fancoil_correzione_inverno",
-   "name": "Circuito Fancoil correzione inverno",
+   "entity_id": "number.setecna_tgreg_test_circuit_fancoil_winter_correction",
+   "name": "Setecna TGREG_TEST Circuit Fancoil winter correction",
    "icon": null
   },
   "D1_OUTPUT_010": {
-   "entity_id": "sensor.vmc_velocita_corrente",
-   "name": "VMC velocità corrente",
+   "entity_id": "sensor.setecna_tgreg_test_vmc_current_speed",
+   "name": "Setecna TGREG_TEST VMC current speed",
    "icon": null
   },
   "D1_OUTPUT_DEUM": {
-   "entity_id": "binary_sensor.vmc_deumidificazione",
-   "name": "VMC deumidificazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_vmc_dehumidification",
+   "name": "Setecna TGREG_TEST VMC dehumidification",
    "icon": null
   },
   "D1_OUTPUT_INTG": {
-   "entity_id": "binary_sensor.vmc_integrazione",
-   "name": "VMC integrazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_vmc_integration",
+   "name": "Setecna TGREG_TEST VMC integration",
    "icon": null
   },
   "D1_OUTPUT_RENEW": {
-   "entity_id": "binary_sensor.vmc_rinnovo_aria",
-   "name": "VMC rinnovo aria",
+   "entity_id": "binary_sensor.setecna_tgreg_test_vmc_air_renewal",
+   "name": "Setecna TGREG_TEST VMC air renewal",
    "icon": null
   },
   "D1_OUTPUT_VALV": {
-   "entity_id": "binary_sensor.vmc_valvola_acqua",
-   "name": "VMC valvola acqua",
+   "entity_id": "binary_sensor.setecna_tgreg_test_vmc_water_valve",
+   "name": "Setecna TGREG_TEST VMC water valve",
    "icon": null
   },
   "D1_REQ": {
-   "entity_id": "sensor.vmc_richiesta",
-   "name": "VMC richiesta",
+   "entity_id": "sensor.setecna_tgreg_test_vmc_request",
+   "name": "Setecna TGREG_TEST VMC request",
    "icon": null
   },
   "D1_SPEED_BOOST": {
-   "entity_id": "number.vmc_velocita_boost",
-   "name": "VMC velocità boost",
+   "entity_id": "number.setecna_tgreg_test_vmc_boost_speed",
+   "name": "Setecna TGREG_TEST VMC boost speed",
    "icon": null
   },
   "D1_SPEED_COMFORT": {
-   "entity_id": "number.vmc_velocita_comfort",
-   "name": "VMC velocità comfort",
+   "entity_id": "number.setecna_tgreg_test_vmc_comfort_speed",
+   "name": "Setecna TGREG_TEST VMC comfort speed",
    "icon": null
   },
   "D1_SPEED_ECONOMY": {
-   "entity_id": "number.vmc_velocita_economy",
-   "name": "VMC velocità economy",
+   "entity_id": "number.setecna_tgreg_test_vmc_economy_speed",
+   "name": "Setecna TGREG_TEST VMC economy speed",
    "icon": null
   },
   "D1_SPEED_HIGH": {
-   "entity_id": "number.vmc_velocita_high",
-   "name": "VMC velocità high",
+   "entity_id": "number.setecna_tgreg_test_vmc_high_speed",
+   "name": "Setecna TGREG_TEST VMC high speed",
    "icon": null
   },
   "D1_SPEED_LOW": {
-   "entity_id": "number.vmc_velocita_low",
-   "name": "VMC velocità low",
+   "entity_id": "number.setecna_tgreg_test_vmc_low_speed",
+   "name": "Setecna TGREG_TEST VMC low speed",
    "icon": null
   },
   "D1_SPEED_MED": {
-   "entity_id": "number.vmc_velocita_medium",
-   "name": "VMC velocità medium",
+   "entity_id": "number.setecna_tgreg_test_vmc_medium_speed",
+   "name": "Setecna TGREG_TEST VMC medium speed",
    "icon": null
   },
   "D1_USER_SPEED_CONTROL": {
-   "entity_id": "select.vmc_forzatura_velocita",
-   "name": "VMC forzatura velocità",
+   "entity_id": "select.setecna_tgreg_test_vmc_speed_override",
+   "name": "Setecna TGREG_TEST VMC speed override",
    "icon": null
   },
   "D2_OUTPUT_010": {
-   "entity_id": "sensor.cucina_velocita_corrente",
-   "name": "Cucina velocità corrente",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_current_speed",
+   "name": "Setecna TGREG_TEST Cucina current speed",
    "icon": null
   },
   "D2_OUTPUT_DEUM": {
-   "entity_id": "binary_sensor.cucina_deumidificazione",
-   "name": "Cucina deumidificazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cucina_dehumidification",
+   "name": "Setecna TGREG_TEST Cucina dehumidification",
    "icon": null
   },
   "D2_OUTPUT_INTG": {
-   "entity_id": "binary_sensor.cucina_integrazione",
-   "name": "Cucina integrazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cucina_integration",
+   "name": "Setecna TGREG_TEST Cucina integration",
    "icon": null
   },
   "D2_OUTPUT_RENEW": {
-   "entity_id": "binary_sensor.cucina_rinnovo_aria",
-   "name": "Cucina rinnovo aria",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cucina_air_renewal",
+   "name": "Setecna TGREG_TEST Cucina air renewal",
    "icon": null
   },
   "D2_OUTPUT_VALV": {
-   "entity_id": "binary_sensor.cucina_valvola_acqua",
-   "name": "Cucina valvola acqua",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cucina_water_valve",
+   "name": "Setecna TGREG_TEST Cucina water valve",
    "icon": null
   },
   "D2_REQ": {
-   "entity_id": "sensor.cucina_richiesta",
-   "name": "Cucina richiesta",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_request",
+   "name": "Setecna TGREG_TEST Cucina request",
    "icon": null
   },
   "D2_SPEED_BOOST": {
-   "entity_id": "number.cucina_velocita_boost",
-   "name": "Cucina velocità boost",
+   "entity_id": "number.setecna_tgreg_test_cucina_boost_speed",
+   "name": "Setecna TGREG_TEST Cucina boost speed",
    "icon": null
   },
   "D2_SPEED_COMFORT": {
-   "entity_id": "number.cucina_velocita_comfort",
-   "name": "Cucina velocità comfort",
+   "entity_id": "number.setecna_tgreg_test_cucina_comfort_speed",
+   "name": "Setecna TGREG_TEST Cucina comfort speed",
    "icon": null
   },
   "D2_SPEED_ECONOMY": {
-   "entity_id": "number.cucina_velocita_economy",
-   "name": "Cucina velocità economy",
+   "entity_id": "number.setecna_tgreg_test_cucina_economy_speed",
+   "name": "Setecna TGREG_TEST Cucina economy speed",
    "icon": null
   },
   "D2_SPEED_HIGH": {
-   "entity_id": "number.cucina_velocita_high",
-   "name": "Cucina velocità high",
+   "entity_id": "number.setecna_tgreg_test_cucina_high_speed",
+   "name": "Setecna TGREG_TEST Cucina high speed",
    "icon": null
   },
   "D2_SPEED_LOW": {
-   "entity_id": "number.cucina_velocita_low",
-   "name": "Cucina velocità low",
+   "entity_id": "number.setecna_tgreg_test_cucina_low_speed",
+   "name": "Setecna TGREG_TEST Cucina low speed",
    "icon": null
   },
   "D2_SPEED_MED": {
-   "entity_id": "number.cucina_velocita_medium",
-   "name": "Cucina velocità medium",
+   "entity_id": "number.setecna_tgreg_test_cucina_medium_speed",
+   "name": "Setecna TGREG_TEST Cucina medium speed",
    "icon": null
   },
   "D2_USER_SPEED_CONTROL": {
-   "entity_id": "select.cucina_forzatura_velocita",
-   "name": "Cucina forzatura velocità",
+   "entity_id": "select.setecna_tgreg_test_cucina_speed_override",
+   "name": "Setecna TGREG_TEST Cucina speed override",
    "icon": null
   },
   "D3_OUTPUT_010": {
-   "entity_id": "sensor.studio_velocita_corrente",
-   "name": "Studio velocità corrente",
+   "entity_id": "sensor.setecna_tgreg_test_studio_current_speed",
+   "name": "Setecna TGREG_TEST Studio current speed",
    "icon": null
   },
   "D3_OUTPUT_DEUM": {
-   "entity_id": "binary_sensor.studio_deumidificazione",
-   "name": "Studio deumidificazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_studio_dehumidification",
+   "name": "Setecna TGREG_TEST Studio dehumidification",
    "icon": null
   },
   "D3_OUTPUT_INTG": {
-   "entity_id": "binary_sensor.studio_integrazione",
-   "name": "Studio integrazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_studio_integration",
+   "name": "Setecna TGREG_TEST Studio integration",
    "icon": null
   },
   "D3_OUTPUT_RENEW": {
-   "entity_id": "binary_sensor.studio_rinnovo_aria",
-   "name": "Studio rinnovo aria",
+   "entity_id": "binary_sensor.setecna_tgreg_test_studio_air_renewal",
+   "name": "Setecna TGREG_TEST Studio air renewal",
    "icon": null
   },
   "D3_OUTPUT_VALV": {
-   "entity_id": "binary_sensor.studio_valvola_acqua",
-   "name": "Studio valvola acqua",
+   "entity_id": "binary_sensor.setecna_tgreg_test_studio_water_valve",
+   "name": "Setecna TGREG_TEST Studio water valve",
    "icon": null
   },
   "D3_REQ": {
-   "entity_id": "sensor.studio_richiesta",
-   "name": "Studio richiesta",
+   "entity_id": "sensor.setecna_tgreg_test_studio_request",
+   "name": "Setecna TGREG_TEST Studio request",
    "icon": null
   },
   "D3_SPEED_BOOST": {
-   "entity_id": "number.studio_velocita_boost",
-   "name": "Studio velocità boost",
+   "entity_id": "number.setecna_tgreg_test_studio_boost_speed",
+   "name": "Setecna TGREG_TEST Studio boost speed",
    "icon": null
   },
   "D3_SPEED_COMFORT": {
-   "entity_id": "number.studio_velocita_comfort",
-   "name": "Studio velocità comfort",
+   "entity_id": "number.setecna_tgreg_test_studio_comfort_speed",
+   "name": "Setecna TGREG_TEST Studio comfort speed",
    "icon": null
   },
   "D3_SPEED_ECONOMY": {
-   "entity_id": "number.studio_velocita_economy",
-   "name": "Studio velocità economy",
+   "entity_id": "number.setecna_tgreg_test_studio_economy_speed",
+   "name": "Setecna TGREG_TEST Studio economy speed",
    "icon": null
   },
   "D3_SPEED_HIGH": {
-   "entity_id": "number.studio_velocita_high",
-   "name": "Studio velocità high",
+   "entity_id": "number.setecna_tgreg_test_studio_high_speed",
+   "name": "Setecna TGREG_TEST Studio high speed",
    "icon": null
   },
   "D3_SPEED_LOW": {
-   "entity_id": "number.studio_velocita_low",
-   "name": "Studio velocità low",
+   "entity_id": "number.setecna_tgreg_test_studio_low_speed",
+   "name": "Setecna TGREG_TEST Studio low speed",
    "icon": null
   },
   "D3_SPEED_MED": {
-   "entity_id": "number.studio_velocita_medium",
-   "name": "Studio velocità medium",
+   "entity_id": "number.setecna_tgreg_test_studio_medium_speed",
+   "name": "Setecna TGREG_TEST Studio medium speed",
    "icon": null
   },
   "D3_USER_SPEED_CONTROL": {
-   "entity_id": "select.studio_forzatura_velocita",
-   "name": "Studio forzatura velocità",
+   "entity_id": "select.setecna_tgreg_test_studio_speed_override",
+   "name": "Setecna TGREG_TEST Studio speed override",
    "icon": null
   },
   "D4_OUTPUT_010": {
-   "entity_id": "sensor.fancoil_taverna_velocita_corrente",
-   "name": "Fancoil Taverna velocità corrente",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_taverna_current_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna current speed",
    "icon": null
   },
   "D4_OUTPUT_DEUM": {
-   "entity_id": "binary_sensor.fancoil_taverna_deumidificazione",
-   "name": "Fancoil Taverna deumidificazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_taverna_dehumidification",
+   "name": "Setecna TGREG_TEST Fancoil Taverna dehumidification",
    "icon": null
   },
   "D4_OUTPUT_INTG": {
-   "entity_id": "binary_sensor.fancoil_taverna_integrazione",
-   "name": "Fancoil Taverna integrazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_taverna_integration",
+   "name": "Setecna TGREG_TEST Fancoil Taverna integration",
    "icon": null
   },
   "D4_OUTPUT_RENEW": {
-   "entity_id": "binary_sensor.fancoil_taverna_rinnovo_aria",
-   "name": "Fancoil Taverna rinnovo aria",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_taverna_air_renewal",
+   "name": "Setecna TGREG_TEST Fancoil Taverna air renewal",
    "icon": null
   },
   "D4_OUTPUT_VALV": {
-   "entity_id": "binary_sensor.fancoil_taverna_valvola_acqua",
-   "name": "Fancoil Taverna valvola acqua",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_taverna_water_valve",
+   "name": "Setecna TGREG_TEST Fancoil Taverna water valve",
    "icon": null
   },
   "D4_REQ": {
-   "entity_id": "sensor.fancoil_taverna_richiesta",
-   "name": "Fancoil Taverna richiesta",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_taverna_request",
+   "name": "Setecna TGREG_TEST Fancoil Taverna request",
    "icon": null
   },
   "D4_SPEED_BOOST": {
-   "entity_id": "number.fancoil_taverna_velocita_boost",
-   "name": "Fancoil Taverna velocità boost",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_boost_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna boost speed",
    "icon": null
   },
   "D4_SPEED_COMFORT": {
-   "entity_id": "number.fancoil_taverna_velocita_comfort",
-   "name": "Fancoil Taverna velocità comfort",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_comfort_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna comfort speed",
    "icon": null
   },
   "D4_SPEED_ECONOMY": {
-   "entity_id": "number.fancoil_taverna_velocita_economy",
-   "name": "Fancoil Taverna velocità economy",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_economy_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna economy speed",
    "icon": null
   },
   "D4_SPEED_HIGH": {
-   "entity_id": "number.fancoil_taverna_velocita_high",
-   "name": "Fancoil Taverna velocità high",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_high_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna high speed",
    "icon": null
   },
   "D4_SPEED_LOW": {
-   "entity_id": "number.fancoil_taverna_velocita_low",
-   "name": "Fancoil Taverna velocità low",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_low_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna low speed",
    "icon": null
   },
   "D4_SPEED_MED": {
-   "entity_id": "number.fancoil_taverna_velocita_medium",
-   "name": "Fancoil Taverna velocità medium",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_medium_speed",
+   "name": "Setecna TGREG_TEST Fancoil Taverna medium speed",
    "icon": null
   },
   "D4_USER_SPEED_CONTROL": {
-   "entity_id": "select.fancoil_taverna_forzatura_velocita",
-   "name": "Fancoil Taverna forzatura velocità",
+   "entity_id": "select.setecna_tgreg_test_fancoil_taverna_speed_override",
+   "name": "Setecna TGREG_TEST Fancoil Taverna speed override",
    "icon": null
   },
   "D5_OUTPUT_010": {
-   "entity_id": "sensor.fancoil_magaz_velocita_corrente",
-   "name": "Fancoil Magaz velocità corrente",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_magaz_current_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz current speed",
    "icon": null
   },
   "D5_OUTPUT_DEUM": {
-   "entity_id": "binary_sensor.fancoil_magaz_deumidificazione",
-   "name": "Fancoil Magaz deumidificazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_magaz_dehumidification",
+   "name": "Setecna TGREG_TEST Fancoil Magaz dehumidification",
    "icon": null
   },
   "D5_OUTPUT_INTG": {
-   "entity_id": "binary_sensor.fancoil_magaz_integrazione",
-   "name": "Fancoil Magaz integrazione",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_magaz_integration",
+   "name": "Setecna TGREG_TEST Fancoil Magaz integration",
    "icon": null
   },
   "D5_OUTPUT_RENEW": {
-   "entity_id": "binary_sensor.fancoil_magaz_rinnovo_aria",
-   "name": "Fancoil Magaz rinnovo aria",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_magaz_air_renewal",
+   "name": "Setecna TGREG_TEST Fancoil Magaz air renewal",
    "icon": null
   },
   "D5_OUTPUT_VALV": {
-   "entity_id": "binary_sensor.fancoil_magaz_valvola_acqua",
-   "name": "Fancoil Magaz valvola acqua",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_magaz_water_valve",
+   "name": "Setecna TGREG_TEST Fancoil Magaz water valve",
    "icon": null
   },
   "D5_REQ": {
-   "entity_id": "sensor.fancoil_magaz_richiesta",
-   "name": "Fancoil Magaz richiesta",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_magaz_request",
+   "name": "Setecna TGREG_TEST Fancoil Magaz request",
    "icon": null
   },
   "D5_SPEED_BOOST": {
-   "entity_id": "number.fancoil_magaz_velocita_boost",
-   "name": "Fancoil Magaz velocità boost",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_boost_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz boost speed",
    "icon": null
   },
   "D5_SPEED_COMFORT": {
-   "entity_id": "number.fancoil_magaz_velocita_comfort",
-   "name": "Fancoil Magaz velocità comfort",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_comfort_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz comfort speed",
    "icon": null
   },
   "D5_SPEED_ECONOMY": {
-   "entity_id": "number.fancoil_magaz_velocita_economy",
-   "name": "Fancoil Magaz velocità economy",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_economy_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz economy speed",
    "icon": null
   },
   "D5_SPEED_HIGH": {
-   "entity_id": "number.fancoil_magaz_velocita_high",
-   "name": "Fancoil Magaz velocità high",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_high_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz high speed",
    "icon": null
   },
   "D5_SPEED_LOW": {
-   "entity_id": "number.fancoil_magaz_velocita_low",
-   "name": "Fancoil Magaz velocità low",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_low_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz low speed",
    "icon": null
   },
   "D5_SPEED_MED": {
-   "entity_id": "number.fancoil_magaz_velocita_medium",
-   "name": "Fancoil Magaz velocità medium",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_medium_speed",
+   "name": "Setecna TGREG_TEST Fancoil Magaz medium speed",
    "icon": null
   },
   "D5_USER_SPEED_CONTROL": {
-   "entity_id": "select.fancoil_magaz_forzatura_velocita",
-   "name": "Fancoil Magaz forzatura velocità",
+   "entity_id": "select.setecna_tgreg_test_fancoil_magaz_speed_override",
+   "name": "Setecna TGREG_TEST Fancoil Magaz speed override",
    "icon": null
   },
   "FAIN1_TEMP": {
-   "entity_id": "sensor.analog_input_1",
-   "name": "Analog input 1",
+   "entity_id": "sensor.setecna_tgreg_test_analog_input_1",
+   "name": "Setecna TGREG_TEST Analog input 1",
    "icon": null
   },
   "FAIN2_TEMP": {
-   "entity_id": "sensor.analog_input_2",
-   "name": "Analog input 2",
+   "entity_id": "sensor.setecna_tgreg_test_analog_input_2",
+   "name": "Setecna TGREG_TEST Analog input 2",
    "icon": null
   },
   "FAIN3_TEMP": {
-   "entity_id": "sensor.analog_input_3",
-   "name": "Analog input 3",
+   "entity_id": "sensor.setecna_tgreg_test_analog_input_3",
+   "name": "Setecna TGREG_TEST Analog input 3",
    "icon": null
   },
   "FAIN4_TEMP": {
-   "entity_id": "sensor.analog_input_4",
-   "name": "Analog input 4",
+   "entity_id": "sensor.setecna_tgreg_test_analog_input_4",
+   "name": "Setecna TGREG_TEST Analog input 4",
    "icon": null
   },
   "FAIN5_TEMP": {
-   "entity_id": "sensor.analog_input_5",
-   "name": "Analog input 5",
+   "entity_id": "sensor.setecna_tgreg_test_analog_input_5",
+   "name": "Setecna TGREG_TEST Analog input 5",
    "icon": null
   },
   "FALDIN1_STATUS": {
-   "entity_id": "binary_sensor.alarm_1",
-   "name": "Alarm 1",
+   "entity_id": "binary_sensor.setecna_tgreg_test_alarm_1",
+   "name": "Setecna TGREG_TEST Alarm 1",
    "icon": null
   },
   "FALDIN2_STATUS": {
-   "entity_id": "binary_sensor.alarm_2",
-   "name": "Alarm 2",
+   "entity_id": "binary_sensor.setecna_tgreg_test_alarm_2",
+   "name": "Setecna TGREG_TEST Alarm 2",
    "icon": null
   },
   "FALDIN3_STATUS": {
-   "entity_id": "binary_sensor.alarm_3",
-   "name": "Alarm 3",
+   "entity_id": "binary_sensor.setecna_tgreg_test_alarm_3",
+   "name": "Setecna TGREG_TEST Alarm 3",
    "icon": null
   },
   "FALDIN4_STATUS": {
-   "entity_id": "binary_sensor.alarm_4",
-   "name": "Alarm 4",
+   "entity_id": "binary_sensor.setecna_tgreg_test_alarm_4",
+   "name": "Setecna TGREG_TEST Alarm 4",
    "icon": null
   },
   "FALDIN5_STATUS": {
-   "entity_id": "binary_sensor.alarm_5",
-   "name": "Alarm 5",
+   "entity_id": "binary_sensor.setecna_tgreg_test_alarm_5",
+   "name": "Setecna TGREG_TEST Alarm 5",
    "icon": null
   },
   "FDIN1_STATUS": {
-   "entity_id": "binary_sensor.digital_input_1",
-   "name": "Digital input 1",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_1",
+   "name": "Setecna TGREG_TEST Digital input 1",
    "icon": null
   },
   "FDIN2_STATUS": {
-   "entity_id": "binary_sensor.digital_input_2",
-   "name": "Digital input 2",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_2",
+   "name": "Setecna TGREG_TEST Digital input 2",
    "icon": null
   },
   "FDIN3_STATUS": {
-   "entity_id": "binary_sensor.digital_input_3",
-   "name": "Digital input 3",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_3",
+   "name": "Setecna TGREG_TEST Digital input 3",
    "icon": null
   },
   "FDIN4_STATUS": {
-   "entity_id": "binary_sensor.digital_input_4",
-   "name": "Digital input 4",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_4",
+   "name": "Setecna TGREG_TEST Digital input 4",
    "icon": null
   },
   "FDIN5_STATUS": {
-   "entity_id": "binary_sensor.digital_input_5",
-   "name": "Digital input 5",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_5",
+   "name": "Setecna TGREG_TEST Digital input 5",
    "icon": null
   },
   "FDIN6_STATUS": {
-   "entity_id": "binary_sensor.digital_input_6",
-   "name": "Digital input 6",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_6",
+   "name": "Setecna TGREG_TEST Digital input 6",
    "icon": null
   },
   "FDIN7_STATUS": {
-   "entity_id": "binary_sensor.digital_input_7",
-   "name": "Digital input 7",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_7",
+   "name": "Setecna TGREG_TEST Digital input 7",
    "icon": null
   },
   "FDIN8_STATUS": {
-   "entity_id": "binary_sensor.digital_input_8",
-   "name": "Digital input 8",
+   "entity_id": "binary_sensor.setecna_tgreg_test_digital_input_8",
+   "name": "Setecna TGREG_TEST Digital input 8",
    "icon": null
   },
   "GLOBAL_ACS_ENABLE": {
-   "entity_id": "binary_sensor.dhw_enabled",
-   "name": "DHW enabled",
+   "entity_id": "binary_sensor.setecna_tgreg_test_dhw_enabled",
+   "name": "Setecna TGREG_TEST DHW enabled",
    "icon": null
   },
   "GLOBAL_DEICING": {
-   "entity_id": "binary_sensor.global_de_ice_state",
-   "name": "Global de-ice state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_de_icing_state",
+   "name": "Setecna TGREG_TEST De-icing state",
    "icon": null
   },
   "GLOBAL_ENABLE": {
-   "entity_id": "binary_sensor.global_state",
-   "name": "Global state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_system_state",
+   "name": "Setecna TGREG_TEST System state",
    "icon": null
   },
   "GLOBAL_EXPECTED_DEWP": {
-   "entity_id": "sensor.global_dewpoint",
-   "name": "Global dewpoint",
+   "entity_id": "sensor.setecna_tgreg_test_dew_point",
+   "name": "Setecna TGREG_TEST Dew point",
    "icon": null
   },
   "GLOBAL_SEASON": {
-   "entity_id": "select.global_season",
-   "name": "Global season",
+   "entity_id": "select.setecna_tgreg_test_season",
+   "name": "Setecna TGREG_TEST Season",
    "icon": null
   },
   "GLOBAL_SET_ACS": {
-   "entity_id": "sensor.dhw_temperature_setpoint",
-   "name": "DHW temperature setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_dhw_setpoint",
+   "name": "Setecna TGREG_TEST DHW setpoint",
    "icon": null
   },
   "GLOBAL_T_ACS": {
-   "entity_id": "sensor.dhw_temperature",
-   "name": "DHW temperature",
+   "entity_id": "sensor.setecna_tgreg_test_dhw_temperature",
+   "name": "Setecna TGREG_TEST DHW temperature",
    "icon": null
   },
   "GLOBAL_T_EXT": {
-   "entity_id": "sensor.global_external_temperature",
-   "name": "Global external temperature",
+   "entity_id": "sensor.setecna_tgreg_test_outdoor_temperature",
+   "name": "Setecna TGREG_TEST Outdoor temperature",
    "icon": null
   },
   "GLOBAL_ZONE_DEICE_TRESH": {
-   "entity_id": "number.global_zone_de_ice_threshold",
-   "name": "Global zone de-ice threshold",
+   "entity_id": "number.setecna_tgreg_test_zone_de_ice_threshold",
+   "name": "Setecna TGREG_TEST Zone de-ice threshold",
    "icon": null
   },
   "GLOBAL_ZONE_RH_HYST": {
-   "entity_id": "number.global_zone_humidity_hysteresis",
-   "name": "Global zone humidity hysteresis",
+   "entity_id": "number.setecna_tgreg_test_zone_humidity_hysteresis",
+   "name": "Setecna TGREG_TEST Zone humidity hysteresis",
    "icon": null
   },
   "GLOBAL_ZONE_T_HYST": {
-   "entity_id": "number.global_zone_temperature_hysteresis",
-   "name": "Global zone temperature hysteresis",
+   "entity_id": "number.setecna_tgreg_test_zone_temperature_hysteresis",
+   "name": "Setecna TGREG_TEST Zone temperature hysteresis",
    "icon": null
   },
   "LAST_UPDATE": {
-   "entity_id": "sensor.last_update",
-   "name": "Last update",
+   "entity_id": "sensor.setecna_tgreg_test_last_update",
+   "name": "Setecna TGREG_TEST Last update",
    "icon": null
   },
   "MT1_FORCING": {
-   "entity_id": "select.orologio_zona_giorno_forzatura",
-   "name": "Orologio Zona giorno forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_zona_giorno_forcing",
+   "name": "Setecna TGREG_TEST Clock Zona giorno forcing",
    "icon": null
   },
   "MT1_MODE": {
-   "entity_id": "sensor.orologio_zona_giorno_modo_attuale",
-   "name": "Orologio Zona giorno modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_zona_giorno_current_mode",
+   "name": "Setecna TGREG_TEST Clock Zona giorno current mode",
    "icon": null
   },
   "MT2_FORCING": {
-   "entity_id": "select.orologio_zona_notte_forzatura",
-   "name": "Orologio Zona notte forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_zona_notte_forcing",
+   "name": "Setecna TGREG_TEST Clock Zona notte forcing",
    "icon": null
   },
   "MT2_MODE": {
-   "entity_id": "sensor.orologio_zona_notte_modo_attuale",
-   "name": "Orologio Zona notte modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_zona_notte_current_mode",
+   "name": "Setecna TGREG_TEST Clock Zona notte current mode",
    "icon": null
   },
   "MT3_FORCING": {
-   "entity_id": "select.orologio_bagno_forzatura",
-   "name": "Orologio Bagno forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_bagno_forcing",
+   "name": "Setecna TGREG_TEST Clock Bagno forcing",
    "icon": null
   },
   "MT3_MODE": {
-   "entity_id": "sensor.orologio_bagno_modo_attuale",
-   "name": "Orologio Bagno modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_bagno_current_mode",
+   "name": "Setecna TGREG_TEST Clock Bagno current mode",
    "icon": null
   },
   "MT4_FORCING": {
-   "entity_id": "select.orologio_vmc_forzatura",
-   "name": "Orologio VMC forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_vmc_forcing",
+   "name": "Setecna TGREG_TEST Clock VMC forcing",
    "icon": null
   },
   "MT4_MODE": {
-   "entity_id": "sensor.orologio_vmc_modo_attuale",
-   "name": "Orologio VMC modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_vmc_current_mode",
+   "name": "Setecna TGREG_TEST Clock VMC current mode",
    "icon": null
   },
   "MT5_FORCING": {
-   "entity_id": "select.orologio_studio_forzatura",
-   "name": "Orologio Studio forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_studio_forcing",
+   "name": "Setecna TGREG_TEST Clock Studio forcing",
    "icon": null
   },
   "MT5_MODE": {
-   "entity_id": "sensor.orologio_studio_modo_attuale",
-   "name": "Orologio Studio modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_studio_current_mode",
+   "name": "Setecna TGREG_TEST Clock Studio current mode",
    "icon": null
   },
   "MT6_FORCING": {
-   "entity_id": "select.orologio_fancoil_taverna_forzatura",
-   "name": "Orologio Fancoil Taverna forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_fancoil_taverna_forcing",
+   "name": "Setecna TGREG_TEST Clock Fancoil Taverna forcing",
    "icon": null
   },
   "MT6_MODE": {
-   "entity_id": "sensor.orologio_fancoil_taverna_modo_attuale",
-   "name": "Orologio Fancoil Taverna modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_fancoil_taverna_current_mode",
+   "name": "Setecna TGREG_TEST Clock Fancoil Taverna current mode",
    "icon": null
   },
   "MT7_FORCING": {
-   "entity_id": "select.orologio_fancoil_magaz_forzatura",
-   "name": "Orologio Fancoil Magaz forzatura",
+   "entity_id": "select.setecna_tgreg_test_clock_fancoil_magaz_forcing",
+   "name": "Setecna TGREG_TEST Clock Fancoil Magaz forcing",
    "icon": null
   },
   "MT7_MODE": {
-   "entity_id": "sensor.orologio_fancoil_magaz_modo_attuale",
-   "name": "Orologio Fancoil Magaz modo attuale",
+   "entity_id": "sensor.setecna_tgreg_test_clock_fancoil_magaz_current_mode",
+   "name": "Setecna TGREG_TEST Clock Fancoil Magaz current mode",
    "icon": null
   },
   "Z1_FORCING": {
-   "entity_id": "select.zone_1_preset",
-   "name": "Zone 1 preset",
+   "entity_id": "select.setecna_tgreg_test_soggiorno_forcing",
+   "name": "Setecna TGREG_TEST Soggiorno forcing",
    "icon": null
   },
   "Z1_OUTPUT": {
-   "entity_id": "binary_sensor.zone_1_state",
-   "name": "Zone 1 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_soggiorno_state",
+   "name": "Setecna TGREG_TEST Soggiorno state",
    "icon": null
   },
   "Z1_RH": {
-   "entity_id": "sensor.zone_1_humidity",
-   "name": "Zone 1 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_soggiorno_humidity",
+   "name": "Setecna TGREG_TEST Soggiorno humidity",
    "icon": null
   },
   "Z1_SET_CS": {
-   "entity_id": "number.zone_1_c_s_setpoint",
-   "name": "Zone 1 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_soggiorno_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno summer comfort setpoint",
    "icon": null
   },
   "Z1_SET_CW": {
-   "entity_id": "number.zone_1_c_w_setpoint",
-   "name": "Zone 1 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_soggiorno_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno winter comfort setpoint",
    "icon": null
   },
   "Z1_SET_ES": {
-   "entity_id": "number.zone_1_e_s_setpoint",
-   "name": "Zone 1 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_soggiorno_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno summer economy setpoint",
    "icon": null
   },
   "Z1_SET_EW": {
-   "entity_id": "number.zone_1_e_w_setpoint",
-   "name": "Zone 1 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_soggiorno_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno winter economy setpoint",
    "icon": null
   },
   "Z1_SET_RH": {
-   "entity_id": "number.zone_1_humidity_setpoint",
-   "name": "Zone 1 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_soggiorno_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno humidity setpoint",
    "icon": null
   },
   "Z1_TEMP": {
-   "entity_id": "sensor.zone_1_temperature",
-   "name": "Zone 1 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_soggiorno_temperature",
+   "name": "Setecna TGREG_TEST Soggiorno temperature",
    "icon": null
   },
   "Z1_ZONE_MODE": {
-   "entity_id": "sensor.zone_1_mode",
-   "name": "Zone 1 mode",
+   "entity_id": "sensor.setecna_tgreg_test_soggiorno_mode",
+   "name": "Setecna TGREG_TEST Soggiorno mode",
    "icon": null
   },
   "Z1_ZONE_SET": {
-   "entity_id": "sensor.zone_1_setpoint",
-   "name": "Zone 1 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_soggiorno_setpoint",
+   "name": "Setecna TGREG_TEST Soggiorno setpoint",
    "icon": null
   },
   "Z2_FORCING": {
-   "entity_id": "select.zone_2_preset",
-   "name": "Zone 2 preset",
+   "entity_id": "select.setecna_tgreg_test_cucina_forcing",
+   "name": "Setecna TGREG_TEST Cucina forcing",
    "icon": null
   },
   "Z2_OUTPUT": {
-   "entity_id": "binary_sensor.zone_2_state",
-   "name": "Zone 2 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cucina_state",
+   "name": "Setecna TGREG_TEST Cucina state",
    "icon": null
   },
   "Z2_RH": {
-   "entity_id": "sensor.zone_2_humidity",
-   "name": "Zone 2 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_humidity",
+   "name": "Setecna TGREG_TEST Cucina humidity",
    "icon": null
   },
   "Z2_SET_CS": {
-   "entity_id": "number.zone_2_c_s_setpoint",
-   "name": "Zone 2 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cucina_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Cucina summer comfort setpoint",
    "icon": null
   },
   "Z2_SET_CW": {
-   "entity_id": "number.zone_2_c_w_setpoint",
-   "name": "Zone 2 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cucina_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Cucina winter comfort setpoint",
    "icon": null
   },
   "Z2_SET_ES": {
-   "entity_id": "number.zone_2_e_s_setpoint",
-   "name": "Zone 2 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cucina_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Cucina summer economy setpoint",
    "icon": null
   },
   "Z2_SET_EW": {
-   "entity_id": "number.zone_2_e_w_setpoint",
-   "name": "Zone 2 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cucina_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Cucina winter economy setpoint",
    "icon": null
   },
   "Z2_SET_RH": {
-   "entity_id": "number.zone_2_humidity_setpoint",
-   "name": "Zone 2 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_cucina_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Cucina humidity setpoint",
    "icon": null
   },
   "Z2_TEMP": {
-   "entity_id": "sensor.zone_2_temperature",
-   "name": "Zone 2 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_temperature",
+   "name": "Setecna TGREG_TEST Cucina temperature",
    "icon": null
   },
   "Z2_ZONE_MODE": {
-   "entity_id": "sensor.zone_2_mode",
-   "name": "Zone 2 mode",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_mode",
+   "name": "Setecna TGREG_TEST Cucina mode",
    "icon": null
   },
   "Z2_ZONE_SET": {
-   "entity_id": "sensor.zone_2_setpoint",
-   "name": "Zone 2 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_cucina_setpoint",
+   "name": "Setecna TGREG_TEST Cucina setpoint",
    "icon": null
   },
   "Z3_FORCING": {
-   "entity_id": "select.zone_3_preset",
-   "name": "Zone 3 preset",
+   "entity_id": "select.setecna_tgreg_test_matrimoniale_forcing",
+   "name": "Setecna TGREG_TEST Matrimoniale forcing",
    "icon": null
   },
   "Z3_OUTPUT": {
-   "entity_id": "binary_sensor.zone_3_state",
-   "name": "Zone 3 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_matrimoniale_state",
+   "name": "Setecna TGREG_TEST Matrimoniale state",
    "icon": null
   },
   "Z3_RH": {
-   "entity_id": "sensor.zone_3_humidity",
-   "name": "Zone 3 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_matrimoniale_humidity",
+   "name": "Setecna TGREG_TEST Matrimoniale humidity",
    "icon": null
   },
   "Z3_SET_CS": {
-   "entity_id": "number.zone_3_c_s_setpoint",
-   "name": "Zone 3 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_matrimoniale_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale summer comfort setpoint",
    "icon": null
   },
   "Z3_SET_CW": {
-   "entity_id": "number.zone_3_c_w_setpoint",
-   "name": "Zone 3 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_matrimoniale_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale winter comfort setpoint",
    "icon": null
   },
   "Z3_SET_ES": {
-   "entity_id": "number.zone_3_e_s_setpoint",
-   "name": "Zone 3 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_matrimoniale_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale summer economy setpoint",
    "icon": null
   },
   "Z3_SET_EW": {
-   "entity_id": "number.zone_3_e_w_setpoint",
-   "name": "Zone 3 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_matrimoniale_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale winter economy setpoint",
    "icon": null
   },
   "Z3_SET_RH": {
-   "entity_id": "number.zone_3_humidity_setpoint",
-   "name": "Zone 3 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_matrimoniale_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale humidity setpoint",
    "icon": null
   },
   "Z3_TEMP": {
-   "entity_id": "sensor.zone_3_temperature",
-   "name": "Zone 3 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_matrimoniale_temperature",
+   "name": "Setecna TGREG_TEST Matrimoniale temperature",
    "icon": null
   },
   "Z3_ZONE_MODE": {
-   "entity_id": "sensor.zone_3_mode",
-   "name": "Zone 3 mode",
+   "entity_id": "sensor.setecna_tgreg_test_matrimoniale_mode",
+   "name": "Setecna TGREG_TEST Matrimoniale mode",
    "icon": null
   },
   "Z3_ZONE_SET": {
-   "entity_id": "sensor.zone_3_setpoint",
-   "name": "Zone 3 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_matrimoniale_setpoint",
+   "name": "Setecna TGREG_TEST Matrimoniale setpoint",
    "icon": null
   },
   "Z4_FORCING": {
-   "entity_id": "select.zone_4_preset",
-   "name": "Zone 4 preset",
+   "entity_id": "select.setecna_tgreg_test_camera_forcing",
+   "name": "Setecna TGREG_TEST Camera forcing",
    "icon": null
   },
   "Z4_OUTPUT": {
-   "entity_id": "binary_sensor.zone_4_state",
-   "name": "Zone 4 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_camera_state",
+   "name": "Setecna TGREG_TEST Camera state",
    "icon": null
   },
   "Z4_RH": {
-   "entity_id": "sensor.zone_4_humidity",
-   "name": "Zone 4 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_camera_humidity",
+   "name": "Setecna TGREG_TEST Camera humidity",
    "icon": null
   },
   "Z4_SET_CS": {
-   "entity_id": "number.zone_4_c_s_setpoint",
-   "name": "Zone 4 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_camera_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Camera summer comfort setpoint",
    "icon": null
   },
   "Z4_SET_CW": {
-   "entity_id": "number.zone_4_c_w_setpoint",
-   "name": "Zone 4 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_camera_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Camera winter comfort setpoint",
    "icon": null
   },
   "Z4_SET_ES": {
-   "entity_id": "number.zone_4_e_s_setpoint",
-   "name": "Zone 4 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_camera_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Camera summer economy setpoint",
    "icon": null
   },
   "Z4_SET_EW": {
-   "entity_id": "number.zone_4_e_w_setpoint",
-   "name": "Zone 4 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_camera_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Camera winter economy setpoint",
    "icon": null
   },
   "Z4_SET_RH": {
-   "entity_id": "number.zone_4_humidity_setpoint",
-   "name": "Zone 4 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_camera_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Camera humidity setpoint",
    "icon": null
   },
   "Z4_TEMP": {
-   "entity_id": "sensor.zone_4_temperature",
-   "name": "Zone 4 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_camera_temperature",
+   "name": "Setecna TGREG_TEST Camera temperature",
    "icon": null
   },
   "Z4_ZONE_MODE": {
-   "entity_id": "sensor.zone_4_mode",
-   "name": "Zone 4 mode",
+   "entity_id": "sensor.setecna_tgreg_test_camera_mode",
+   "name": "Setecna TGREG_TEST Camera mode",
    "icon": null
   },
   "Z4_ZONE_SET": {
-   "entity_id": "sensor.zone_4_setpoint",
-   "name": "Zone 4 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_camera_setpoint",
+   "name": "Setecna TGREG_TEST Camera setpoint",
    "icon": null
   },
   "Z5_FORCING": {
-   "entity_id": "select.zone_5_preset",
-   "name": "Zone 5 preset",
+   "entity_id": "select.setecna_tgreg_test_cameretta_forcing",
+   "name": "Setecna TGREG_TEST Cameretta forcing",
    "icon": null
   },
   "Z5_OUTPUT": {
-   "entity_id": "binary_sensor.zone_5_state",
-   "name": "Zone 5 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_cameretta_state",
+   "name": "Setecna TGREG_TEST Cameretta state",
    "icon": null
   },
   "Z5_RH": {
-   "entity_id": "sensor.zone_5_humidity",
-   "name": "Zone 5 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_cameretta_humidity",
+   "name": "Setecna TGREG_TEST Cameretta humidity",
    "icon": null
   },
   "Z5_SET_CS": {
-   "entity_id": "number.zone_5_c_s_setpoint",
-   "name": "Zone 5 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cameretta_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta summer comfort setpoint",
    "icon": null
   },
   "Z5_SET_CW": {
-   "entity_id": "number.zone_5_c_w_setpoint",
-   "name": "Zone 5 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cameretta_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta winter comfort setpoint",
    "icon": null
   },
   "Z5_SET_ES": {
-   "entity_id": "number.zone_5_e_s_setpoint",
-   "name": "Zone 5 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cameretta_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta summer economy setpoint",
    "icon": null
   },
   "Z5_SET_EW": {
-   "entity_id": "number.zone_5_e_w_setpoint",
-   "name": "Zone 5 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_cameretta_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta winter economy setpoint",
    "icon": null
   },
   "Z5_SET_RH": {
-   "entity_id": "number.zone_5_humidity_setpoint",
-   "name": "Zone 5 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_cameretta_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta humidity setpoint",
    "icon": null
   },
   "Z5_TEMP": {
-   "entity_id": "sensor.zone_5_temperature",
-   "name": "Zone 5 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_cameretta_temperature",
+   "name": "Setecna TGREG_TEST Cameretta temperature",
    "icon": null
   },
   "Z5_ZONE_MODE": {
-   "entity_id": "sensor.zone_5_mode",
-   "name": "Zone 5 mode",
+   "entity_id": "sensor.setecna_tgreg_test_cameretta_mode",
+   "name": "Setecna TGREG_TEST Cameretta mode",
    "icon": null
   },
   "Z5_ZONE_SET": {
-   "entity_id": "sensor.zone_5_setpoint",
-   "name": "Zone 5 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_cameretta_setpoint",
+   "name": "Setecna TGREG_TEST Cameretta setpoint",
    "icon": null
   },
   "Z6_FORCING": {
-   "entity_id": "select.zone_6_preset",
-   "name": "Zone 6 preset",
+   "entity_id": "select.setecna_tgreg_test_studio_forcing",
+   "name": "Setecna TGREG_TEST Studio forcing",
    "icon": null
   },
   "Z6_OUTPUT": {
-   "entity_id": "binary_sensor.zone_6_state",
-   "name": "Zone 6 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_studio_state",
+   "name": "Setecna TGREG_TEST Studio state",
    "icon": null
   },
   "Z6_RH": {
-   "entity_id": "sensor.zone_6_humidity",
-   "name": "Zone 6 humidity",
+   "entity_id": "sensor.setecna_tgreg_test_studio_humidity",
+   "name": "Setecna TGREG_TEST Studio humidity",
    "icon": null
   },
   "Z6_SET_CS": {
-   "entity_id": "number.zone_6_c_s_setpoint",
-   "name": "Zone 6 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_studio_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Studio summer comfort setpoint",
    "icon": null
   },
   "Z6_SET_CW": {
-   "entity_id": "number.zone_6_c_w_setpoint",
-   "name": "Zone 6 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_studio_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Studio winter comfort setpoint",
    "icon": null
   },
   "Z6_SET_ES": {
-   "entity_id": "number.zone_6_e_s_setpoint",
-   "name": "Zone 6 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_studio_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Studio summer economy setpoint",
    "icon": null
   },
   "Z6_SET_EW": {
-   "entity_id": "number.zone_6_e_w_setpoint",
-   "name": "Zone 6 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_studio_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Studio winter economy setpoint",
    "icon": null
   },
   "Z6_SET_RH": {
-   "entity_id": "number.zone_6_humidity_setpoint",
-   "name": "Zone 6 humidity setpoint",
+   "entity_id": "number.setecna_tgreg_test_studio_humidity_setpoint",
+   "name": "Setecna TGREG_TEST Studio humidity setpoint",
    "icon": null
   },
   "Z6_TEMP": {
-   "entity_id": "sensor.zone_6_temperature",
-   "name": "Zone 6 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_studio_temperature",
+   "name": "Setecna TGREG_TEST Studio temperature",
    "icon": null
   },
   "Z6_ZONE_MODE": {
-   "entity_id": "sensor.zone_6_mode",
-   "name": "Zone 6 mode",
+   "entity_id": "sensor.setecna_tgreg_test_studio_mode",
+   "name": "Setecna TGREG_TEST Studio mode",
    "icon": null
   },
   "Z6_ZONE_SET": {
-   "entity_id": "sensor.zone_6_setpoint",
-   "name": "Zone 6 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_studio_setpoint",
+   "name": "Setecna TGREG_TEST Studio setpoint",
    "icon": null
   },
   "Z7_FORCING": {
-   "entity_id": "select.zone_7_preset",
-   "name": "Zone 7 preset",
+   "entity_id": "select.setecna_tgreg_test_bagno_forcing",
+   "name": "Setecna TGREG_TEST Bagno forcing",
    "icon": null
   },
   "Z7_OUTPUT": {
-   "entity_id": "binary_sensor.zone_7_state",
-   "name": "Zone 7 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_bagno_state",
+   "name": "Setecna TGREG_TEST Bagno state",
    "icon": null
   },
   "Z7_SET_CS": {
-   "entity_id": "number.zone_7_c_s_setpoint",
-   "name": "Zone 7 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_bagno_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Bagno summer comfort setpoint",
    "icon": null
   },
   "Z7_SET_CW": {
-   "entity_id": "number.zone_7_c_w_setpoint",
-   "name": "Zone 7 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_bagno_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Bagno winter comfort setpoint",
    "icon": null
   },
   "Z7_SET_ES": {
-   "entity_id": "number.zone_7_e_s_setpoint",
-   "name": "Zone 7 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_bagno_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Bagno summer economy setpoint",
    "icon": null
   },
   "Z7_SET_EW": {
-   "entity_id": "number.zone_7_e_w_setpoint",
-   "name": "Zone 7 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_bagno_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Bagno winter economy setpoint",
    "icon": null
   },
   "Z7_TEMP": {
-   "entity_id": "sensor.zone_7_temperature",
-   "name": "Zone 7 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_bagno_temperature",
+   "name": "Setecna TGREG_TEST Bagno temperature",
    "icon": null
   },
   "Z7_ZONE_MODE": {
-   "entity_id": "sensor.zone_7_mode",
-   "name": "Zone 7 mode",
+   "entity_id": "sensor.setecna_tgreg_test_bagno_mode",
+   "name": "Setecna TGREG_TEST Bagno mode",
    "icon": null
   },
   "Z7_ZONE_SET": {
-   "entity_id": "sensor.zone_7_setpoint",
-   "name": "Zone 7 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_bagno_setpoint",
+   "name": "Setecna TGREG_TEST Bagno setpoint",
    "icon": null
   },
   "Z8_FORCING": {
-   "entity_id": "select.zone_8_preset",
-   "name": "Zone 8 preset",
+   "entity_id": "select.setecna_tgreg_test_fancoil_taverna_forcing",
+   "name": "Setecna TGREG_TEST Fancoil Taverna forcing",
    "icon": null
   },
   "Z8_OUTPUT": {
-   "entity_id": "binary_sensor.zone_8_state",
-   "name": "Zone 8 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_taverna_state",
+   "name": "Setecna TGREG_TEST Fancoil Taverna state",
    "icon": null
   },
   "Z8_SET_CS": {
-   "entity_id": "number.zone_8_c_s_setpoint",
-   "name": "Zone 8 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Taverna summer comfort setpoint",
    "icon": null
   },
   "Z8_SET_CW": {
-   "entity_id": "number.zone_8_c_w_setpoint",
-   "name": "Zone 8 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Taverna winter comfort setpoint",
    "icon": null
   },
   "Z8_SET_ES": {
-   "entity_id": "number.zone_8_e_s_setpoint",
-   "name": "Zone 8 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Taverna summer economy setpoint",
    "icon": null
   },
   "Z8_SET_EW": {
-   "entity_id": "number.zone_8_e_w_setpoint",
-   "name": "Zone 8 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_taverna_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Taverna winter economy setpoint",
    "icon": null
   },
   "Z8_TEMP": {
-   "entity_id": "sensor.zone_8_temperature",
-   "name": "Zone 8 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_taverna_temperature",
+   "name": "Setecna TGREG_TEST Fancoil Taverna temperature",
    "icon": null
   },
   "Z8_ZONE_MODE": {
-   "entity_id": "sensor.zone_8_mode",
-   "name": "Zone 8 mode",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_taverna_mode",
+   "name": "Setecna TGREG_TEST Fancoil Taverna mode",
    "icon": null
   },
   "Z8_ZONE_SET": {
-   "entity_id": "sensor.zone_8_setpoint",
-   "name": "Zone 8 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_taverna_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Taverna setpoint",
    "icon": null
   },
   "Z9_FORCING": {
-   "entity_id": "select.zone_9_preset",
-   "name": "Zone 9 preset",
+   "entity_id": "select.setecna_tgreg_test_fancoil_magaz_forcing",
+   "name": "Setecna TGREG_TEST Fancoil Magaz forcing",
    "icon": null
   },
   "Z9_OUTPUT": {
-   "entity_id": "binary_sensor.zone_9_state",
-   "name": "Zone 9 state",
+   "entity_id": "binary_sensor.setecna_tgreg_test_fancoil_magaz_state",
+   "name": "Setecna TGREG_TEST Fancoil Magaz state",
    "icon": null
   },
   "Z9_SET_CS": {
-   "entity_id": "number.zone_9_c_s_setpoint",
-   "name": "Zone 9 C.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_summer_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Magaz summer comfort setpoint",
    "icon": null
   },
   "Z9_SET_CW": {
-   "entity_id": "number.zone_9_c_w_setpoint",
-   "name": "Zone 9 C.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_winter_comfort_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Magaz winter comfort setpoint",
    "icon": null
   },
   "Z9_SET_ES": {
-   "entity_id": "number.zone_9_e_s_setpoint",
-   "name": "Zone 9 E.S. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_summer_economy_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Magaz summer economy setpoint",
    "icon": null
   },
   "Z9_SET_EW": {
-   "entity_id": "number.zone_9_e_w_setpoint",
-   "name": "Zone 9 E.W. setpoint",
+   "entity_id": "number.setecna_tgreg_test_fancoil_magaz_winter_economy_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Magaz winter economy setpoint",
    "icon": null
   },
   "Z9_TEMP": {
-   "entity_id": "sensor.zone_9_temperature",
-   "name": "Zone 9 temperature",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_magaz_temperature",
+   "name": "Setecna TGREG_TEST Fancoil Magaz temperature",
    "icon": null
   },
   "Z9_ZONE_MODE": {
-   "entity_id": "sensor.zone_9_mode",
-   "name": "Zone 9 mode",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_magaz_mode",
+   "name": "Setecna TGREG_TEST Fancoil Magaz mode",
    "icon": null
   },
   "Z9_ZONE_SET": {
-   "entity_id": "sensor.zone_9_setpoint",
-   "name": "Zone 9 setpoint",
+   "entity_id": "sensor.setecna_tgreg_test_fancoil_magaz_setpoint",
+   "name": "Setecna TGREG_TEST Fancoil Magaz setpoint",
    "icon": null
   },
   "circuit_1_curve": {
-   "entity_id": "image.circuito_deu_curva_climatica",
-   "name": "Circuito Deu curva climatica",
+   "entity_id": "image.setecna_tgreg_test_circuit_deu_heating_curve",
+   "name": "Setecna TGREG_TEST Circuit Deu heating curve",
    "icon": "mdi:chart-bell-curve-cumulative"
   },
   "circuit_2_curve": {
-   "entity_id": "image.circuito_piano_primo_curva_climatica",
-   "name": "Circuito Piano Primo curva climatica",
+   "entity_id": "image.setecna_tgreg_test_circuit_piano_primo_heating_curve",
+   "name": "Setecna TGREG_TEST Circuit Piano Primo heating curve",
    "icon": "mdi:chart-bell-curve-cumulative"
   },
   "circuit_3_curve": {
-   "entity_id": "image.circuito_studio_curva_climatica",
-   "name": "Circuito Studio curva climatica",
+   "entity_id": "image.setecna_tgreg_test_circuit_studio_heating_curve",
+   "name": "Setecna TGREG_TEST Circuit Studio heating curve",
    "icon": "mdi:chart-bell-curve-cumulative"
   },
   "circuit_4_curve": {
-   "entity_id": "image.circuito_fancoil_curva_climatica",
-   "name": "Circuito Fancoil curva climatica",
+   "entity_id": "image.setecna_tgreg_test_circuit_fancoil_heating_curve",
+   "name": "Setecna TGREG_TEST Circuit Fancoil heating curve",
    "icon": "mdi:chart-bell-curve-cumulative"
   },
   "clock_1_calendar": {
-   "entity_id": "calendar.orologio_zona_giorno",
-   "name": "Orologio Zona giorno",
+   "entity_id": "calendar.setecna_tgreg_test_clock_zona_giorno",
+   "name": "Setecna TGREG_TEST Clock Zona giorno",
    "icon": "mdi:calendar-clock"
   },
   "clock_1_next_change": {
-   "entity_id": "sensor.orologio_zona_giorno_prossimo_cambio",
-   "name": "Orologio Zona giorno prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_zona_giorno_next_change",
+   "name": "Setecna TGREG_TEST Clock Zona giorno next change",
    "icon": "mdi:clock-end"
   },
   "clock_2_calendar": {
-   "entity_id": "calendar.orologio_zona_notte",
-   "name": "Orologio Zona notte",
+   "entity_id": "calendar.setecna_tgreg_test_clock_zona_notte",
+   "name": "Setecna TGREG_TEST Clock Zona notte",
    "icon": "mdi:calendar-clock"
   },
   "clock_2_next_change": {
-   "entity_id": "sensor.orologio_zona_notte_prossimo_cambio",
-   "name": "Orologio Zona notte prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_zona_notte_next_change",
+   "name": "Setecna TGREG_TEST Clock Zona notte next change",
    "icon": "mdi:clock-end"
   },
   "clock_3_calendar": {
-   "entity_id": "calendar.orologio_bagno",
-   "name": "Orologio Bagno",
+   "entity_id": "calendar.setecna_tgreg_test_clock_bagno",
+   "name": "Setecna TGREG_TEST Clock Bagno",
    "icon": "mdi:calendar-clock"
   },
   "clock_3_next_change": {
-   "entity_id": "sensor.orologio_bagno_prossimo_cambio",
-   "name": "Orologio Bagno prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_bagno_next_change",
+   "name": "Setecna TGREG_TEST Clock Bagno next change",
    "icon": "mdi:clock-end"
   },
   "clock_4_calendar": {
-   "entity_id": "calendar.orologio_vmc",
-   "name": "Orologio VMC",
+   "entity_id": "calendar.setecna_tgreg_test_clock_vmc",
+   "name": "Setecna TGREG_TEST Clock VMC",
    "icon": "mdi:calendar-clock"
   },
   "clock_4_next_change": {
-   "entity_id": "sensor.orologio_vmc_prossimo_cambio",
-   "name": "Orologio VMC prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_vmc_next_change",
+   "name": "Setecna TGREG_TEST Clock VMC next change",
    "icon": "mdi:clock-end"
   },
   "clock_5_calendar": {
-   "entity_id": "calendar.orologio_studio",
-   "name": "Orologio Studio",
+   "entity_id": "calendar.setecna_tgreg_test_clock_studio",
+   "name": "Setecna TGREG_TEST Clock Studio",
    "icon": "mdi:calendar-clock"
   },
   "clock_5_next_change": {
-   "entity_id": "sensor.orologio_studio_prossimo_cambio",
-   "name": "Orologio Studio prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_studio_next_change",
+   "name": "Setecna TGREG_TEST Clock Studio next change",
    "icon": "mdi:clock-end"
   },
   "clock_6_calendar": {
-   "entity_id": "calendar.orologio_fancoil_taverna",
-   "name": "Orologio Fancoil Taverna",
+   "entity_id": "calendar.setecna_tgreg_test_clock_fancoil_taverna",
+   "name": "Setecna TGREG_TEST Clock Fancoil Taverna",
    "icon": "mdi:calendar-clock"
   },
   "clock_6_next_change": {
-   "entity_id": "sensor.orologio_fancoil_taverna_prossimo_cambio",
-   "name": "Orologio Fancoil Taverna prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_fancoil_taverna_next_change",
+   "name": "Setecna TGREG_TEST Clock Fancoil Taverna next change",
    "icon": "mdi:clock-end"
   },
   "clock_7_calendar": {
-   "entity_id": "calendar.orologio_fancoil_magaz",
-   "name": "Orologio Fancoil Magaz",
+   "entity_id": "calendar.setecna_tgreg_test_clock_fancoil_magaz",
+   "name": "Setecna TGREG_TEST Clock Fancoil Magaz",
    "icon": "mdi:calendar-clock"
   },
   "clock_7_next_change": {
-   "entity_id": "sensor.orologio_fancoil_magaz_prossimo_cambio",
-   "name": "Orologio Fancoil Magaz prossimo cambio",
+   "entity_id": "sensor.setecna_tgreg_test_clock_fancoil_magaz_next_change",
+   "name": "Setecna TGREG_TEST Clock Fancoil Magaz next change",
    "icon": "mdi:clock-end"
   },
   "clock_editor_apply_all": {
-   "entity_id": "button.editor_orologi_applica_a_tutti_i_giorni",
-   "name": "Editor orologi applica a tutti i giorni",
+   "entity_id": "button.setecna_tgreg_test_clock_editor_apply_to_all_days",
+   "name": "Setecna TGREG_TEST Clock editor apply to all days",
    "icon": "mdi:calendar-sync"
   },
   "clock_editor_apply_day": {
-   "entity_id": "button.editor_orologi_applica_al_giorno",
-   "name": "Editor orologi applica al giorno",
+   "entity_id": "button.setecna_tgreg_test_clock_editor_apply_to_day",
+   "name": "Setecna TGREG_TEST Clock editor apply to day",
    "icon": "mdi:content-save"
   },
   "clock_editor_apply_weekdays": {
-   "entity_id": "button.editor_orologi_applica_lun_ven",
-   "name": "Editor orologi applica lun-ven",
+   "entity_id": "button.setecna_tgreg_test_clock_editor_apply_mon_fri",
+   "name": "Setecna TGREG_TEST Clock editor apply Mon-Fri",
    "icon": "mdi:briefcase-outline"
   },
   "clock_editor_apply_weekend": {
-   "entity_id": "button.editor_orologi_applica_sab_dom",
-   "name": "Editor orologi applica sab-dom",
+   "entity_id": "button.setecna_tgreg_test_clock_editor_apply_sat_sun",
+   "name": "Setecna TGREG_TEST Clock editor apply Sat-Sun",
    "icon": "mdi:beach"
   },
   "clock_editor_clock": {
-   "entity_id": "select.editor_orologi_orologio",
-   "name": "Editor orologi orologio",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_clock",
+   "name": "Setecna TGREG_TEST Clock editor clock",
    "icon": "mdi:clock-edit-outline"
   },
   "clock_editor_day": {
-   "entity_id": "select.editor_orologi_giorno",
-   "name": "Editor orologi giorno",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_day",
+   "name": "Setecna TGREG_TEST Clock editor day",
    "icon": "mdi:calendar-week"
   },
   "clock_editor_reload": {
-   "entity_id": "button.editor_orologi_annulla_modifiche",
-   "name": "Editor orologi annulla modifiche",
+   "entity_id": "button.setecna_tgreg_test_clock_editor_discard_changes",
+   "name": "Setecna TGREG_TEST Clock editor discard changes",
    "icon": "mdi:undo"
   },
   "clock_editor_slot_1_mode": {
-   "entity_id": "select.editor_orologi_fascia_1_modo",
-   "name": "Editor orologi fascia 1 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_1_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 1 mode",
    "icon": "mdi:sofa"
   },
   "clock_editor_slot_1_time": {
-   "entity_id": "time.editor_orologi_fascia_1_ora",
-   "name": "Editor orologi fascia 1 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_1_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 1 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_slot_2_mode": {
-   "entity_id": "select.editor_orologi_fascia_2_modo",
-   "name": "Editor orologi fascia 2 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_2_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 2 mode",
    "icon": "mdi:leaf"
   },
   "clock_editor_slot_2_time": {
-   "entity_id": "time.editor_orologi_fascia_2_ora",
-   "name": "Editor orologi fascia 2 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_2_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 2 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_slot_3_mode": {
-   "entity_id": "select.editor_orologi_fascia_3_modo",
-   "name": "Editor orologi fascia 3 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_3_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 3 mode",
    "icon": "mdi:leaf"
   },
   "clock_editor_slot_3_time": {
-   "entity_id": "time.editor_orologi_fascia_3_ora",
-   "name": "Editor orologi fascia 3 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_3_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 3 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_slot_4_mode": {
-   "entity_id": "select.editor_orologi_fascia_4_modo",
-   "name": "Editor orologi fascia 4 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_4_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 4 mode",
    "icon": "mdi:minus-circle-outline"
   },
   "clock_editor_slot_4_time": {
-   "entity_id": "time.editor_orologi_fascia_4_ora",
-   "name": "Editor orologi fascia 4 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_4_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 4 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_slot_5_mode": {
-   "entity_id": "select.editor_orologi_fascia_5_modo",
-   "name": "Editor orologi fascia 5 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_5_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 5 mode",
    "icon": "mdi:minus-circle-outline"
   },
   "clock_editor_slot_5_time": {
-   "entity_id": "time.editor_orologi_fascia_5_ora",
-   "name": "Editor orologi fascia 5 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_5_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 5 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_slot_6_mode": {
-   "entity_id": "select.editor_orologi_fascia_6_modo",
-   "name": "Editor orologi fascia 6 modo",
+   "entity_id": "select.setecna_tgreg_test_clock_editor_slot_6_mode",
+   "name": "Setecna TGREG_TEST Clock editor slot 6 mode",
    "icon": "mdi:minus-circle-outline"
   },
   "clock_editor_slot_6_time": {
-   "entity_id": "time.editor_orologi_fascia_6_ora",
-   "name": "Editor orologi fascia 6 ora",
+   "entity_id": "time.setecna_tgreg_test_clock_editor_slot_6_time",
+   "name": "Setecna TGREG_TEST Clock editor slot 6 time",
    "icon": "mdi:clock-outline"
   },
   "clock_editor_status": {
-   "entity_id": "sensor.editor_orologi_stato",
-   "name": "Editor orologi stato",
+   "entity_id": "sensor.setecna_tgreg_test_clock_editor_status",
+   "name": "Setecna TGREG_TEST Clock editor status",
    "icon": "mdi:check-circle-outline"
   },
   "season_calendar_enable": {
-   "entity_id": "switch.calendario_stagionale",
-   "name": "Calendario stagionale",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar",
+   "name": "Setecna TGREG_TEST Seasonal calendar",
    "icon": "mdi:calendar-sync"
   },
   "season_slot_1_acs": {
-   "entity_id": "switch.calendario_stagionale_1_acs",
-   "name": "Calendario stagionale 1 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_1_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 1 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_1_clima": {
-   "entity_id": "select.calendario_stagionale_1_climatizzazione",
-   "name": "Calendario stagionale 1 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_1_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 1 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_1_date": {
-   "entity_id": "date.calendario_stagionale_1_data",
-   "name": "Calendario stagionale 1 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_1_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 1 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_1_vmc": {
-   "entity_id": "switch.calendario_stagionale_1_vmc",
-   "name": "Calendario stagionale 1 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_1_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 1 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_2_acs": {
-   "entity_id": "switch.calendario_stagionale_2_acs",
-   "name": "Calendario stagionale 2 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_2_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 2 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_2_clima": {
-   "entity_id": "select.calendario_stagionale_2_climatizzazione",
-   "name": "Calendario stagionale 2 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_2_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 2 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_2_date": {
-   "entity_id": "date.calendario_stagionale_2_data",
-   "name": "Calendario stagionale 2 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_2_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 2 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_2_vmc": {
-   "entity_id": "switch.calendario_stagionale_2_vmc",
-   "name": "Calendario stagionale 2 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_2_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 2 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_3_acs": {
-   "entity_id": "switch.calendario_stagionale_3_acs",
-   "name": "Calendario stagionale 3 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_3_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 3 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_3_clima": {
-   "entity_id": "select.calendario_stagionale_3_climatizzazione",
-   "name": "Calendario stagionale 3 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_3_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 3 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_3_date": {
-   "entity_id": "date.calendario_stagionale_3_data",
-   "name": "Calendario stagionale 3 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_3_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 3 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_3_vmc": {
-   "entity_id": "switch.calendario_stagionale_3_vmc",
-   "name": "Calendario stagionale 3 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_3_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 3 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_4_acs": {
-   "entity_id": "switch.calendario_stagionale_4_acs",
-   "name": "Calendario stagionale 4 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_4_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 4 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_4_clima": {
-   "entity_id": "select.calendario_stagionale_4_climatizzazione",
-   "name": "Calendario stagionale 4 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_4_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 4 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_4_date": {
-   "entity_id": "date.calendario_stagionale_4_data",
-   "name": "Calendario stagionale 4 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_4_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 4 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_4_vmc": {
-   "entity_id": "switch.calendario_stagionale_4_vmc",
-   "name": "Calendario stagionale 4 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_4_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 4 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_5_acs": {
-   "entity_id": "switch.calendario_stagionale_5_acs",
-   "name": "Calendario stagionale 5 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_5_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 5 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_5_clima": {
-   "entity_id": "select.calendario_stagionale_5_climatizzazione",
-   "name": "Calendario stagionale 5 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_5_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 5 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_5_date": {
-   "entity_id": "date.calendario_stagionale_5_data",
-   "name": "Calendario stagionale 5 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_5_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 5 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_5_vmc": {
-   "entity_id": "switch.calendario_stagionale_5_vmc",
-   "name": "Calendario stagionale 5 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_5_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 5 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_6_acs": {
-   "entity_id": "switch.calendario_stagionale_6_acs",
-   "name": "Calendario stagionale 6 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_6_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 6 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_6_clima": {
-   "entity_id": "select.calendario_stagionale_6_climatizzazione",
-   "name": "Calendario stagionale 6 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_6_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 6 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_6_date": {
-   "entity_id": "date.calendario_stagionale_6_data",
-   "name": "Calendario stagionale 6 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_6_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 6 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_6_vmc": {
-   "entity_id": "switch.calendario_stagionale_6_vmc",
-   "name": "Calendario stagionale 6 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_6_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 6 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_7_acs": {
-   "entity_id": "switch.calendario_stagionale_7_acs",
-   "name": "Calendario stagionale 7 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_7_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 7 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_7_clima": {
-   "entity_id": "select.calendario_stagionale_7_climatizzazione",
-   "name": "Calendario stagionale 7 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_7_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 7 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_7_date": {
-   "entity_id": "date.calendario_stagionale_7_data",
-   "name": "Calendario stagionale 7 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_7_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 7 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_7_vmc": {
-   "entity_id": "switch.calendario_stagionale_7_vmc",
-   "name": "Calendario stagionale 7 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_7_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 7 ventilation",
    "icon": "mdi:fan"
   },
   "season_slot_8_acs": {
-   "entity_id": "switch.calendario_stagionale_8_acs",
-   "name": "Calendario stagionale 8 ACS",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_8_dhw",
+   "name": "Setecna TGREG_TEST Seasonal calendar 8 DHW",
    "icon": "mdi:water-boiler"
   },
   "season_slot_8_clima": {
-   "entity_id": "select.calendario_stagionale_8_climatizzazione",
-   "name": "Calendario stagionale 8 climatizzazione",
+   "entity_id": "select.setecna_tgreg_test_seasonal_calendar_8_climate",
+   "name": "Setecna TGREG_TEST Seasonal calendar 8 climate",
    "icon": "mdi:sun-snowflake-variant"
   },
   "season_slot_8_date": {
-   "entity_id": "date.calendario_stagionale_8_data",
-   "name": "Calendario stagionale 8 data",
+   "entity_id": "date.setecna_tgreg_test_seasonal_calendar_8_date",
+   "name": "Setecna TGREG_TEST Seasonal calendar 8 date",
    "icon": "mdi:calendar-star"
   },
   "season_slot_8_vmc": {
-   "entity_id": "switch.calendario_stagionale_8_vmc",
-   "name": "Calendario stagionale 8 VMC",
+   "entity_id": "switch.setecna_tgreg_test_seasonal_calendar_8_ventilation",
+   "name": "Setecna TGREG_TEST Seasonal calendar 8 ventilation",
    "icon": "mdi:fan"
   },
   "zone_1": {
-   "entity_id": "climate.soggiorno",
-   "name": "Soggiorno",
+   "entity_id": "climate.setecna_tgreg_test_soggiorno",
+   "name": "Setecna TGREG_TEST Soggiorno",
    "icon": null
   },
   "zone_2": {
-   "entity_id": "climate.cucina",
-   "name": "Cucina",
+   "entity_id": "climate.setecna_tgreg_test_cucina",
+   "name": "Setecna TGREG_TEST Cucina",
    "icon": null
   },
   "zone_3": {
-   "entity_id": "climate.matrimoniale",
-   "name": "Matrimoniale",
+   "entity_id": "climate.setecna_tgreg_test_matrimoniale",
+   "name": "Setecna TGREG_TEST Matrimoniale",
    "icon": null
   },
   "zone_4": {
-   "entity_id": "climate.camera",
-   "name": "Camera",
+   "entity_id": "climate.setecna_tgreg_test_camera",
+   "name": "Setecna TGREG_TEST Camera",
    "icon": null
   },
   "zone_5": {
-   "entity_id": "climate.cameretta",
-   "name": "Cameretta",
+   "entity_id": "climate.setecna_tgreg_test_cameretta",
+   "name": "Setecna TGREG_TEST Cameretta",
    "icon": null
   },
   "zone_6": {
-   "entity_id": "climate.studio",
-   "name": "Studio",
+   "entity_id": "climate.setecna_tgreg_test_studio",
+   "name": "Setecna TGREG_TEST Studio",
    "icon": null
   },
   "zone_7": {
-   "entity_id": "climate.bagno",
-   "name": "Bagno",
+   "entity_id": "climate.setecna_tgreg_test_bagno",
+   "name": "Setecna TGREG_TEST Bagno",
    "icon": null
   },
   "zone_8": {
-   "entity_id": "climate.fancoil_taverna",
-   "name": "Fancoil Taverna",
+   "entity_id": "climate.setecna_tgreg_test_fancoil_taverna",
+   "name": "Setecna TGREG_TEST Fancoil Taverna",
    "icon": null
   },
   "zone_9": {
-   "entity_id": "climate.fancoil_magaz",
-   "name": "Fancoil Magaz",
+   "entity_id": "climate.setecna_tgreg_test_fancoil_magaz",
+   "name": "Setecna TGREG_TEST Fancoil Magaz",
    "icon": null
   }
  }

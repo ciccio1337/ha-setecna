@@ -21,13 +21,22 @@ def system_device(system_id: str) -> DeviceInfo:
 
 
 class SetecnaExtraEntity(CoordinatorEntity[SetecnaCoordinator]):
-    """Base: entità del sistema, con unique_id "<system_id>_<suffix>"."""
+    """Base: entità del sistema, con unique_id "<system_id>_<suffix>".
 
-    def __init__(self, data: SetecnaData, suffix: str, name: str) -> None:
+    Il nome viene dalle traduzioni (entity.<piattaforma>.<translation_key>.name) con i
+    segnaposto dati; HA lo mostra preceduto dal nome del dispositivo. L'entity_id delle
+    installazioni esistenti resta quello del registro.
+    """
+
+    _attr_has_entity_name = True
+
+    def __init__(self, data: SetecnaData, suffix: str, translation_key: str,
+                 placeholders: dict[str, str] | None = None) -> None:
         super().__init__(data.coordinator)
         self._sid = data.system_id
         self._attr_unique_id = f"{data.system_id}_{suffix}"
-        self._attr_name = name
+        self._attr_translation_key = translation_key
+        self._attr_translation_placeholders = placeholders or {}
         self._attr_device_info = system_device(data.system_id)
 
     @property
@@ -39,7 +48,7 @@ class SetecnaEntity(SetecnaExtraEntity):
     """Entità legata a un singolo parametro del catalogo (unique_id = sistema + chiave)."""
 
     def __init__(self, data: SetecnaData, param: ParamDef) -> None:
-        super().__init__(data, param.key, param.name)
+        super().__init__(data, param.key, param.tkey, param.ph)
         self._param = param
 
     @property
@@ -54,8 +63,9 @@ class SetecnaEntity(SetecnaExtraEntity):
 class EditorEntity(SetecnaExtraEntity):
     """Entità dell'editor orologi: si aggiorna anche quando cambia la bozza."""
 
-    def __init__(self, data: SetecnaData, suffix: str, name: str) -> None:
-        super().__init__(data, suffix, name)
+    def __init__(self, data: SetecnaData, suffix: str, translation_key: str,
+                 placeholders: dict[str, str] | None = None) -> None:
+        super().__init__(data, suffix, translation_key, placeholders)
         self._ed = data.editor
 
     async def async_added_to_hass(self) -> None:

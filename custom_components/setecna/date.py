@@ -25,7 +25,7 @@ class SeasonDate(SetecnaExtraEntity, DateEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, data: SetecnaData, n: int) -> None:
-        super().__init__(data, f"season_slot_{n}_date", f"Calendario stagionale {n} data")
+        super().__init__(data, f"season_slot_{n}_date", "season_slot_date", {"slot": str(n)})
         self._key = season_key(n)
 
     @property

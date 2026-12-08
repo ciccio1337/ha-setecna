@@ -21,7 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
-from .system import SystemView
+from .system import SystemView, unique_names
 
 DAYS = 7
 SLOTS = 6
@@ -88,11 +88,7 @@ def encode_slot(slot: Slot) -> str:
 def clock_names(raw: dict) -> dict[int, str]:
     """Nome di ogni orologio presente, dal descrittore MTx_DESCR (resi univoci)."""
     view = SystemView(raw)
-    names = {c: view.label(f"MT{c}_DESCR") or f"Orologio {c}" for c in view.clocks()}
-    seen: dict[str, int] = {}
-    for n in names.values():
-        seen[n] = seen.get(n, 0) + 1
-    return {c: (n if seen[n] == 1 else f"{n} ({c})") for c, n in names.items()}
+    return unique_names({c: view.label(f"MT{c}_DESCR") or f"Orologio {c}" for c in view.clocks()})
 
 
 def day_slots(raw: dict, clock: int, day: int) -> list[Slot]:

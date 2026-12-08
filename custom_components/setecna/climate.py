@@ -41,8 +41,8 @@ class SetecnaZoneClimate(SetecnaExtraEntity, ClimateEntity):
     _enable_turn_on_off_backwards_compatibility = False
 
     def __init__(self, data: SetecnaData, zone: int, has_humidity: bool) -> None:
-        name = SystemView(data.coordinator.data).zone_label(zone) or f"Zone {zone}"
-        super().__init__(data, f"zone_{zone}", name)
+        name = SystemView(data.coordinator.data).zone_names()[zone]
+        super().__init__(data, f"zone_{zone}", "zone_climate", {"zone": name})
         self._z = zone
         self._has_rh = has_humidity
         feats = ClimateEntityFeature.TARGET_TEMPERATURE_RANGE | ClimateEntityFeature.PRESET_MODE

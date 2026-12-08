@@ -16,8 +16,14 @@ da un `DataUpdateCoordinator` che si ri-autentica da solo.
   portate ventilazione, velocità corrente di VMC/deumidificatori (%),
   ultimo aggiornamento, ecc.
 
-Zone e deumidificatori prendono il nome reale configurato sul portale
+Zone, circuiti, orologi e deumidificatori prendono il nome reale configurato sul portale
 (decodifica dei descrittori `*_DESCR` come in `jsZoneDesc` del portale).
+
+I nomi delle entità sono tradotti (italiano/inglese, secondo la lingua di Home Assistant) e
+preceduti dal nome del dispositivo, es. *Setecna DOT_XXXXXXX Soggiorno temperatura*: per
+accorciarli basta rinominare il dispositivo (es. "Setecna"). Dalla 0.6.0 cambiano solo i
+nomi mostrati: gli `entity_id` delle installazioni esistenti, lo storico e le automazioni
+restano invariati.
 - **binary_sensor** — stati zona/sorgenti/ingressi digitali/allarmi.
 - **number** — setpoint scrivibili (zone, ACS, ventilazione, isteresi globali).
 - **sensor** modo di ogni zona (off/antigelo/economy/comfort, *forzato*), decodificato da `Z{i}_ZONE_MODE`.

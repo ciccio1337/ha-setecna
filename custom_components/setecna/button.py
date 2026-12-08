@@ -9,12 +9,12 @@ from .entity import EditorEntity
 
 _LOGGER = logging.getLogger(__name__)
 
-# (target, suffisso, nome, icona)
+# (target, suffisso dell'unique_id e della translation_key, icona)
 _APPLY = [
-    ("day", "apply_day", "Editor orologi applica al giorno", "mdi:content-save"),
-    ("weekdays", "apply_weekdays", "Editor orologi applica lun-ven", "mdi:briefcase-outline"),
-    ("weekend", "apply_weekend", "Editor orologi applica sab-dom", "mdi:beach"),
-    ("all", "apply_all", "Editor orologi applica a tutti i giorni", "mdi:calendar-sync"),
+    ("day", "apply_day", "mdi:content-save"),
+    ("weekdays", "apply_weekdays", "mdi:briefcase-outline"),
+    ("weekend", "apply_weekend", "mdi:beach"),
+    ("all", "apply_all", "mdi:calendar-sync"),
 ]
 
 
@@ -27,8 +27,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add:
 
 
 class EditorApplyButton(EditorEntity, ButtonEntity):
-    def __init__(self, data: SetecnaData, target, suffix, name, icon) -> None:
-        super().__init__(data, f"clock_editor_{suffix}", name)
+    def __init__(self, data: SetecnaData, target, suffix, icon) -> None:
+        super().__init__(data, f"clock_editor_{suffix}", f"editor_{suffix}")
         self._target = target
         self._attr_icon = icon
 
@@ -42,7 +42,7 @@ class EditorReloadButton(EditorEntity, ButtonEntity):
     _attr_icon = "mdi:undo"
 
     def __init__(self, data: SetecnaData) -> None:
-        super().__init__(data, "clock_editor_reload", "Editor orologi annulla modifiche")
+        super().__init__(data, "clock_editor_reload", "editor_reload")
 
     async def async_press(self) -> None:
         self._ed.reload()

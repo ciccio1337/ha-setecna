@@ -28,8 +28,7 @@ class ClockNextChangeSensor(SetecnaExtraEntity, SensorEntity):
     _attr_icon = "mdi:clock-end"
 
     def __init__(self, data: SetecnaData, clock: int, name: str) -> None:
-        super().__init__(data, f"clock_{clock}_next_change",
-                         f"Orologio {name} prossimo cambio")
+        super().__init__(data, f"clock_{clock}_next_change", "clock_next_change", {"clock": name})
         self._clock = clock
 
     @property
@@ -57,7 +56,7 @@ class EditorStatusSensor(EditorEntity, SensorEntity):
     _attr_options = ["allineato", "modifiche da applicare"]
 
     def __init__(self, data: SetecnaData) -> None:
-        super().__init__(data, "clock_editor_status", "Editor orologi stato")
+        super().__init__(data, "clock_editor_status", "editor_status")
 
     @property
     def icon(self):

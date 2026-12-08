@@ -25,6 +25,14 @@ FORCING = {"0": "automatic", "1": "forced off", "2": "forced economy", "3": "for
 FORCING_AUTOMATIC, FORCING_OFF = "0", "1"
 
 
+def unique_names(names: dict[int, str]) -> dict[int, str]:
+    """Nomi ripetuti resi univoci col numero: {1: "Camera", 2: "Camera"} → "Camera (1)", "Camera (2)"."""
+    seen: dict[str, int] = {}
+    for n in names.values():
+        seen[n] = seen.get(n, 0) + 1
+    return {i: (n if seen[n] == 1 else f"{n} ({i})") for i, n in names.items()}
+
+
 def _set(v) -> bool:
     """Riferimento/descrittore configurato (0 o vuoto = non usato)."""
     return v not in ("0", "", None)
@@ -63,6 +71,10 @@ class SystemView:
 
     def zone_label(self, i: int) -> str | None:
         return descr_label(self.raw, f"Z{i}_DESCR")
+
+    def zone_names(self) -> dict[int, str]:
+        """Nome di ogni zona dal portale (Z{i}_DESCR), univoco; "Z{i}" se non descritta."""
+        return unique_names({i: self.zone_label(i) or f"Z{i}" for i in self.zones()})
 
     def zone_has_humidity(self, i: int) -> bool:
         return self.has(f"Z{i}_RH")

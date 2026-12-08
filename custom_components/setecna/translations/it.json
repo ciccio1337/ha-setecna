@@ -28,5 +28,287 @@
       "already_configured": "Questo sistema è già configurato",
       "reauth_successful": "Credenziali aggiornate"
     }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": {
+        "name": "Ultimo aggiornamento"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura esterna"
+      },
+      "dew_point": {
+        "name": "Punto di rugiada"
+      },
+      "dhw_temperature": {
+        "name": "ACS temperatura"
+      },
+      "dhw_setpoint": {
+        "name": "ACS setpoint"
+      },
+      "analog_input": {
+        "name": "Ingresso analogico {index}"
+      },
+      "zone_temperature": {
+        "name": "{zone} temperatura"
+      },
+      "zone_humidity": {
+        "name": "{zone} umidità"
+      },
+      "zone_mode": {
+        "name": "{zone} modo"
+      },
+      "zone_setpoint": {
+        "name": "{zone} setpoint"
+      },
+      "circuit_mode": {
+        "name": "Circuito {circuit} modo"
+      },
+      "circuit_flow_temperature": {
+        "name": "Circuito {circuit} temperatura mandata"
+      },
+      "circuit_flow_setpoint": {
+        "name": "Circuito {circuit} set mandata"
+      },
+      "circuit_return_temperature": {
+        "name": "Circuito {circuit} temperatura ritorno"
+      },
+      "circuit_valve": {
+        "name": "Circuito {circuit} apertura valvola"
+      },
+      "circuit_winter_regulation": {
+        "name": "Circuito {circuit} regolazione invernale"
+      },
+      "circuit_summer_regulation": {
+        "name": "Circuito {circuit} regolazione estiva"
+      },
+      "dehumidifier_request": {
+        "name": "{device} richiesta"
+      },
+      "dehumidifier_current_speed": {
+        "name": "{device} velocità corrente"
+      },
+      "energy_meter_power": {
+        "name": "Contatore {index} potenza"
+      },
+      "energy_meter_import": {
+        "name": "Contatore {index} energia prelevata"
+      },
+      "energy_meter_export": {
+        "name": "Contatore {index} energia immessa"
+      },
+      "clock_mode": {
+        "name": "Orologio {clock} modo attuale"
+      },
+      "clock_next_change": {
+        "name": "Orologio {clock} prossimo cambio"
+      },
+      "editor_status": {
+        "name": "Editor orologi stato"
+      }
+    },
+    "binary_sensor": {
+      "system_state": {
+        "name": "Stato impianto"
+      },
+      "deicing": {
+        "name": "Stato antigelo"
+      },
+      "dhw_state": {
+        "name": "ACS stato"
+      },
+      "dhw_enabled": {
+        "name": "ACS abilitata"
+      },
+      "digital_input": {
+        "name": "Ingresso digitale {index}"
+      },
+      "alarm": {
+        "name": "Allarme {index}"
+      },
+      "zone_state": {
+        "name": "{zone} stato"
+      },
+      "source_enabled": {
+        "name": "Sorgente {index} abilitata"
+      },
+      "source_state": {
+        "name": "Sorgente {index} stato"
+      },
+      "source_aux_state": {
+        "name": "Sorgente {index} stato ausiliario"
+      },
+      "dehumidifier_dehumidification": {
+        "name": "{device} deumidificazione"
+      },
+      "dehumidifier_air_renewal": {
+        "name": "{device} rinnovo aria"
+      },
+      "dehumidifier_water_valve": {
+        "name": "{device} valvola acqua"
+      },
+      "dehumidifier_integration": {
+        "name": "{device} integrazione"
+      }
+    },
+    "number": {
+      "zone_temperature_hysteresis": {
+        "name": "Isteresi temperatura zone"
+      },
+      "zone_humidity_hysteresis": {
+        "name": "Isteresi umidità zone"
+      },
+      "zone_deice_threshold": {
+        "name": "Soglia antigelo zone"
+      },
+      "dhw_economy_setpoint": {
+        "name": "ACS setpoint economy"
+      },
+      "dhw_comfort_setpoint": {
+        "name": "ACS setpoint comfort"
+      },
+      "dhw_hysteresis": {
+        "name": "ACS isteresi setpoint"
+      },
+      "dhw_second_stage_deviation": {
+        "name": "ACS scostamento secondo stadio"
+      },
+      "zone_setpoint_comfort_winter": {
+        "name": "{zone} setpoint comfort inverno"
+      },
+      "zone_setpoint_economy_winter": {
+        "name": "{zone} setpoint economy inverno"
+      },
+      "zone_setpoint_comfort_summer": {
+        "name": "{zone} setpoint comfort estate"
+      },
+      "zone_setpoint_economy_summer": {
+        "name": "{zone} setpoint economy estate"
+      },
+      "zone_humidity_setpoint": {
+        "name": "{zone} setpoint umidità"
+      },
+      "circuit_winter_correction": {
+        "name": "Circuito {circuit} correzione inverno"
+      },
+      "circuit_summer_correction": {
+        "name": "Circuito {circuit} correzione estate"
+      },
+      "curve_winter_comfort": {
+        "name": "Circuito {circuit} curva inverno comfort esterna {outdoor}"
+      },
+      "curve_winter_comfort_fixed": {
+        "name": "Circuito {circuit} curva inverno comfort esterna {outdoor} (punto fisso)"
+      },
+      "curve_winter_economy": {
+        "name": "Circuito {circuit} curva inverno economy esterna {outdoor}"
+      },
+      "curve_winter_economy_fixed": {
+        "name": "Circuito {circuit} curva inverno economy esterna {outdoor} (punto fisso)"
+      },
+      "curve_summer_comfort": {
+        "name": "Circuito {circuit} curva estate comfort esterna {outdoor}"
+      },
+      "curve_summer_economy": {
+        "name": "Circuito {circuit} curva estate economy esterna {outdoor}"
+      },
+      "dehumidifier_speed_low": {
+        "name": "{device} velocità bassa"
+      },
+      "dehumidifier_speed_medium": {
+        "name": "{device} velocità media"
+      },
+      "dehumidifier_speed_high": {
+        "name": "{device} velocità alta"
+      },
+      "dehumidifier_speed_boost": {
+        "name": "{device} velocità boost"
+      },
+      "dehumidifier_speed_economy": {
+        "name": "{device} velocità economy"
+      },
+      "dehumidifier_speed_comfort": {
+        "name": "{device} velocità comfort"
+      }
+    },
+    "select": {
+      "season": {
+        "name": "Stagione"
+      },
+      "zone_forcing": {
+        "name": "{zone} forzatura"
+      },
+      "dehumidifier_speed_override": {
+        "name": "{device} forzatura velocità"
+      },
+      "clock_forcing": {
+        "name": "Orologio {clock} forzatura"
+      },
+      "editor_clock": {
+        "name": "Editor orologi orologio"
+      },
+      "editor_day": {
+        "name": "Editor orologi giorno"
+      },
+      "editor_slot_mode": {
+        "name": "Editor orologi fascia {slot} modo"
+      },
+      "season_slot_climate": {
+        "name": "Calendario stagionale {slot} climatizzazione"
+      }
+    },
+    "switch": {
+      "season_calendar_enable": {
+        "name": "Calendario stagionale"
+      },
+      "season_slot_acs": {
+        "name": "Calendario stagionale {slot} ACS"
+      },
+      "season_slot_vmc": {
+        "name": "Calendario stagionale {slot} VMC"
+      }
+    },
+    "button": {
+      "editor_apply_day": {
+        "name": "Editor orologi applica al giorno"
+      },
+      "editor_apply_weekdays": {
+        "name": "Editor orologi applica lun-ven"
+      },
+      "editor_apply_weekend": {
+        "name": "Editor orologi applica sab-dom"
+      },
+      "editor_apply_all": {
+        "name": "Editor orologi applica a tutti i giorni"
+      },
+      "editor_reload": {
+        "name": "Editor orologi annulla modifiche"
+      }
+    },
+    "time": {
+      "editor_slot_time": {
+        "name": "Editor orologi fascia {slot} ora"
+      }
+    },
+    "date": {
+      "season_slot_date": {
+        "name": "Calendario stagionale {slot} data"
+      }
+    },
+    "calendar": {
+      "clock_calendar": {
+        "name": "Orologio {clock}"
+      }
+    },
+    "image": {
+      "circuit_curve": {
+        "name": "Circuito {circuit} curva climatica"
+      }
+    },
+    "climate": {
+      "zone_climate": {
+        "name": "{zone}"
+      }
+    }
   }
 }

@@ -19,7 +19,7 @@ class ClockCalendar(SetecnaExtraEntity, CalendarEntity):
     _attr_icon = "mdi:calendar-clock"
 
     def __init__(self, data: SetecnaData, clock: int, name: str) -> None:
-        super().__init__(data, f"clock_{clock}_calendar", f"Orologio {name}")
+        super().__init__(data, f"clock_{clock}_calendar", "clock_calendar", {"clock": name})
         self._clock = clock
         self._label = name
 

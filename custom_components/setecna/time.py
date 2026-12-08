@@ -19,8 +19,7 @@ class EditorSlotTime(EditorEntity, TimeEntity):
     _attr_icon = "mdi:clock-outline"
 
     def __init__(self, data: SetecnaData, i: int) -> None:
-        super().__init__(data, f"clock_editor_slot_{i + 1}_time",
-                         f"Editor orologi fascia {i + 1} ora")
+        super().__init__(data, f"clock_editor_slot_{i + 1}_time", "editor_slot_time", {"slot": str(i + 1)})
         self._i = i
 
     @property

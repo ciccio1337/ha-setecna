@@ -26,8 +26,8 @@ class CircuitCurveImage(SetecnaExtraEntity, ImageEntity):
     _attr_icon = "mdi:chart-bell-curve-cumulative"
 
     def __init__(self, hass, data: SetecnaData, circuit: int, name: str) -> None:
-        SetecnaExtraEntity.__init__(self, data, f"circuit_{circuit}_curve",
-                                    f"Circuito {name} curva climatica")
+        SetecnaExtraEntity.__init__(self, data, f"circuit_{circuit}_curve", "circuit_curve",
+                                    {"circuit": name})
         ImageEntity.__init__(self, hass)
         self._circuit = circuit
         self._cname = name

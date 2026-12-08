@@ -44,17 +44,17 @@ def test_read_only_probe_zone():
 
 
 def test_dehumidifiers(pmap):
-    names = {k: p.name for k, p in pmap.items() if k.endswith("_OUTPUT_DEUM")}
-    assert names["D1_OUTPUT_DEUM"] == "VMC deumidificazione"
-    assert names["D2_OUTPUT_DEUM"] == "Cucina deumidificazione"
-    assert names["D3_OUTPUT_DEUM"] == "Studio deumidificazione"
+    names = {k: p.ph["device"] for k, p in pmap.items() if k.endswith("_OUTPUT_DEUM")}
+    assert names["D1_OUTPUT_DEUM"] == "VMC"
+    assert names["D2_OUTPUT_DEUM"] == "Cucina"
+    assert names["D3_OUTPUT_DEUM"] == "Studio"
     for k, p in pmap.items():  # portate senza unità e fino a 253
         if "_SPEED_" in k and p.entity_type == "number":
             assert p.unit is None and p.max == 253
 
 
 def test_clocks(pmap):
-    assert pmap["MT1_MODE"].name == "Orologio Zona giorno modo attuale"
+    assert (pmap["MT1_MODE"].tkey, pmap["MT1_MODE"].ph) == ("clock_mode", {"clock": "Zona giorno"})
     assert pmap["MT1_MODE"].options == ["off", "economy", "comfort"]
     assert pmap["MT1_FORCING"].entity_type == "select"
 

@@ -3,16 +3,16 @@
     "step": {
       "user": {
         "title": "Setecna REG",
-        "description": "Credenziali del portale s5a.eu (le stesse dell'app Setecna).",
+        "description": "Credentials of the s5a.eu portal (the same as the Setecna app).",
         "data": {
-          "system_id": "ID sistema (es. DOT_XXXXXXX)",
+          "system_id": "System ID (e.g. DOT_XXXXXXX)",
           "username": "Email",
           "password": "Password"
         }
       },
       "reauth_confirm": {
-        "title": "Setecna REG: nuove credenziali",
-        "description": "Il portale s5a.eu non accetta più le credenziali salvate per {system_id}. Inserisci quelle attuali.",
+        "title": "Setecna REG: new credentials",
+        "description": "The s5a.eu portal no longer accepts the saved credentials for {system_id}. Enter the current ones.",
         "data": {
           "username": "Email",
           "password": "Password"
@@ -20,13 +20,295 @@
       }
     },
     "error": {
-      "invalid_auth": "Credenziali non valide",
-      "cannot_connect": "Impossibile contattare s5a.eu",
-      "unknown": "Errore imprevisto"
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Cannot reach s5a.eu",
+      "unknown": "Unexpected error"
     },
     "abort": {
-      "already_configured": "Questo sistema è già configurato",
-      "reauth_successful": "Credenziali aggiornate"
+      "already_configured": "This system is already configured",
+      "reauth_successful": "Credentials updated"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_update": {
+        "name": "Last update"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "dew_point": {
+        "name": "Dew point"
+      },
+      "dhw_temperature": {
+        "name": "DHW temperature"
+      },
+      "dhw_setpoint": {
+        "name": "DHW setpoint"
+      },
+      "analog_input": {
+        "name": "Analog input {index}"
+      },
+      "zone_temperature": {
+        "name": "{zone} temperature"
+      },
+      "zone_humidity": {
+        "name": "{zone} humidity"
+      },
+      "zone_mode": {
+        "name": "{zone} mode"
+      },
+      "zone_setpoint": {
+        "name": "{zone} setpoint"
+      },
+      "circuit_mode": {
+        "name": "Circuit {circuit} mode"
+      },
+      "circuit_flow_temperature": {
+        "name": "Circuit {circuit} flow temperature"
+      },
+      "circuit_flow_setpoint": {
+        "name": "Circuit {circuit} flow setpoint"
+      },
+      "circuit_return_temperature": {
+        "name": "Circuit {circuit} return temperature"
+      },
+      "circuit_valve": {
+        "name": "Circuit {circuit} valve opening"
+      },
+      "circuit_winter_regulation": {
+        "name": "Circuit {circuit} winter regulation"
+      },
+      "circuit_summer_regulation": {
+        "name": "Circuit {circuit} summer regulation"
+      },
+      "dehumidifier_request": {
+        "name": "{device} request"
+      },
+      "dehumidifier_current_speed": {
+        "name": "{device} current speed"
+      },
+      "energy_meter_power": {
+        "name": "Energy meter {index} power"
+      },
+      "energy_meter_import": {
+        "name": "Energy meter {index} energy import"
+      },
+      "energy_meter_export": {
+        "name": "Energy meter {index} energy export"
+      },
+      "clock_mode": {
+        "name": "Clock {clock} current mode"
+      },
+      "clock_next_change": {
+        "name": "Clock {clock} next change"
+      },
+      "editor_status": {
+        "name": "Clock editor status"
+      }
+    },
+    "binary_sensor": {
+      "system_state": {
+        "name": "System state"
+      },
+      "deicing": {
+        "name": "De-icing state"
+      },
+      "dhw_state": {
+        "name": "DHW state"
+      },
+      "dhw_enabled": {
+        "name": "DHW enabled"
+      },
+      "digital_input": {
+        "name": "Digital input {index}"
+      },
+      "alarm": {
+        "name": "Alarm {index}"
+      },
+      "zone_state": {
+        "name": "{zone} state"
+      },
+      "source_enabled": {
+        "name": "Source {index} enabled"
+      },
+      "source_state": {
+        "name": "Source {index} state"
+      },
+      "source_aux_state": {
+        "name": "Source {index} auxiliary state"
+      },
+      "dehumidifier_dehumidification": {
+        "name": "{device} dehumidification"
+      },
+      "dehumidifier_air_renewal": {
+        "name": "{device} air renewal"
+      },
+      "dehumidifier_water_valve": {
+        "name": "{device} water valve"
+      },
+      "dehumidifier_integration": {
+        "name": "{device} integration"
+      }
+    },
+    "number": {
+      "zone_temperature_hysteresis": {
+        "name": "Zone temperature hysteresis"
+      },
+      "zone_humidity_hysteresis": {
+        "name": "Zone humidity hysteresis"
+      },
+      "zone_deice_threshold": {
+        "name": "Zone de-ice threshold"
+      },
+      "dhw_economy_setpoint": {
+        "name": "DHW economy setpoint"
+      },
+      "dhw_comfort_setpoint": {
+        "name": "DHW comfort setpoint"
+      },
+      "dhw_hysteresis": {
+        "name": "DHW setpoint hysteresis"
+      },
+      "dhw_second_stage_deviation": {
+        "name": "DHW second stage deviation"
+      },
+      "zone_setpoint_comfort_winter": {
+        "name": "{zone} winter comfort setpoint"
+      },
+      "zone_setpoint_economy_winter": {
+        "name": "{zone} winter economy setpoint"
+      },
+      "zone_setpoint_comfort_summer": {
+        "name": "{zone} summer comfort setpoint"
+      },
+      "zone_setpoint_economy_summer": {
+        "name": "{zone} summer economy setpoint"
+      },
+      "zone_humidity_setpoint": {
+        "name": "{zone} humidity setpoint"
+      },
+      "circuit_winter_correction": {
+        "name": "Circuit {circuit} winter correction"
+      },
+      "circuit_summer_correction": {
+        "name": "Circuit {circuit} summer correction"
+      },
+      "curve_winter_comfort": {
+        "name": "Circuit {circuit} winter comfort curve outdoor {outdoor}"
+      },
+      "curve_winter_comfort_fixed": {
+        "name": "Circuit {circuit} winter comfort curve outdoor {outdoor} (fixed point)"
+      },
+      "curve_winter_economy": {
+        "name": "Circuit {circuit} winter economy curve outdoor {outdoor}"
+      },
+      "curve_winter_economy_fixed": {
+        "name": "Circuit {circuit} winter economy curve outdoor {outdoor} (fixed point)"
+      },
+      "curve_summer_comfort": {
+        "name": "Circuit {circuit} summer comfort curve outdoor {outdoor}"
+      },
+      "curve_summer_economy": {
+        "name": "Circuit {circuit} summer economy curve outdoor {outdoor}"
+      },
+      "dehumidifier_speed_low": {
+        "name": "{device} low speed"
+      },
+      "dehumidifier_speed_medium": {
+        "name": "{device} medium speed"
+      },
+      "dehumidifier_speed_high": {
+        "name": "{device} high speed"
+      },
+      "dehumidifier_speed_boost": {
+        "name": "{device} boost speed"
+      },
+      "dehumidifier_speed_economy": {
+        "name": "{device} economy speed"
+      },
+      "dehumidifier_speed_comfort": {
+        "name": "{device} comfort speed"
+      }
+    },
+    "select": {
+      "season": {
+        "name": "Season"
+      },
+      "zone_forcing": {
+        "name": "{zone} forcing"
+      },
+      "dehumidifier_speed_override": {
+        "name": "{device} speed override"
+      },
+      "clock_forcing": {
+        "name": "Clock {clock} forcing"
+      },
+      "editor_clock": {
+        "name": "Clock editor clock"
+      },
+      "editor_day": {
+        "name": "Clock editor day"
+      },
+      "editor_slot_mode": {
+        "name": "Clock editor slot {slot} mode"
+      },
+      "season_slot_climate": {
+        "name": "Seasonal calendar {slot} climate"
+      }
+    },
+    "switch": {
+      "season_calendar_enable": {
+        "name": "Seasonal calendar"
+      },
+      "season_slot_acs": {
+        "name": "Seasonal calendar {slot} DHW"
+      },
+      "season_slot_vmc": {
+        "name": "Seasonal calendar {slot} ventilation"
+      }
+    },
+    "button": {
+      "editor_apply_day": {
+        "name": "Clock editor apply to day"
+      },
+      "editor_apply_weekdays": {
+        "name": "Clock editor apply Mon-Fri"
+      },
+      "editor_apply_weekend": {
+        "name": "Clock editor apply Sat-Sun"
+      },
+      "editor_apply_all": {
+        "name": "Clock editor apply to all days"
+      },
+      "editor_reload": {
+        "name": "Clock editor discard changes"
+      }
+    },
+    "time": {
+      "editor_slot_time": {
+        "name": "Clock editor slot {slot} time"
+      }
+    },
+    "date": {
+      "season_slot_date": {
+        "name": "Seasonal calendar {slot} date"
+      }
+    },
+    "calendar": {
+      "clock_calendar": {
+        "name": "Clock {clock}"
+      }
+    },
+    "image": {
+      "circuit_curve": {
+        "name": "Circuit {circuit} heating curve"
+      }
+    },
+    "climate": {
+      "zone_climate": {
+        "name": "{zone}"
+      }
     }
   }
 }

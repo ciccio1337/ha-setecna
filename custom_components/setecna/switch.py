@@ -24,7 +24,7 @@ class SeasonEnableSwitch(SetecnaExtraEntity, SwitchEntity):
     _attr_icon = "mdi:calendar-sync"
 
     def __init__(self, data: SetecnaData) -> None:
-        super().__init__(data, "season_calendar_enable", "Calendario stagionale")
+        super().__init__(data, "season_calendar_enable", "season_calendar_enable")
 
     @property
     def available(self) -> bool:
@@ -47,9 +47,7 @@ class SeasonFlagSwitch(SetecnaExtraEntity, SwitchEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, data: SetecnaData, n: int, flag: str) -> None:
-        label = {"acs": "ACS", "vmc": "VMC"}[flag]
-        super().__init__(data, f"season_slot_{n}_{flag}",
-                         f"Calendario stagionale {n} {label}")
+        super().__init__(data, f"season_slot_{n}_{flag}", f"season_slot_{flag}", {"slot": str(n)})
         self._key = season_key(n)
         self._flag = flag
         self._attr_icon = "mdi:water-boiler" if flag == "acs" else "mdi:fan"

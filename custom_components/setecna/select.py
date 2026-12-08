@@ -42,7 +42,7 @@ class EditorClockSelect(EditorEntity, SelectEntity):
     _attr_icon = "mdi:clock-edit-outline"
 
     def __init__(self, data: SetecnaData) -> None:
-        super().__init__(data, "clock_editor_clock", "Editor orologi orologio")
+        super().__init__(data, "clock_editor_clock", "editor_clock")
         self._attr_options = list(self._ed.names.values())
 
     @property
@@ -59,7 +59,7 @@ class EditorDaySelect(EditorEntity, SelectEntity):
     _attr_options = DAY_LABELS
 
     def __init__(self, data: SetecnaData) -> None:
-        super().__init__(data, "clock_editor_day", "Editor orologi giorno")
+        super().__init__(data, "clock_editor_day", "editor_day")
 
     @property
     def current_option(self):
@@ -73,8 +73,7 @@ class EditorSlotModeSelect(EditorEntity, SelectEntity):
     _attr_options = SLOT_MODE_OPTIONS
 
     def __init__(self, data: SetecnaData, i: int) -> None:
-        super().__init__(data, f"clock_editor_slot_{i + 1}_mode",
-                         f"Editor orologi fascia {i + 1} modo")
+        super().__init__(data, f"clock_editor_slot_{i + 1}_mode", "editor_slot_mode", {"slot": str(i + 1)})
         self._i = i
 
     @property
@@ -99,8 +98,7 @@ class SeasonClimaSelect(SetecnaExtraEntity, SelectEntity):
     _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, data: SetecnaData, n: int) -> None:
-        super().__init__(data, f"season_slot_{n}_clima",
-                         f"Calendario stagionale {n} climatizzazione")
+        super().__init__(data, f"season_slot_{n}_clima", "season_slot_climate", {"slot": str(n)})
         self._key = season_key(n)
 
     @property

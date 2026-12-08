@@ -74,3 +74,9 @@ def test_system_view_rules():
     assert not v.zone_has_humidity(3)  # 32768 = sonda assente
     assert v.is_summer
     assert SystemView(None).zones() == []
+
+
+def test_zone_names_unique():
+    v = SystemView({"Z1_SENSOR_CHN": "1", "Z1_DESCR": "40", "Z2_SENSOR_CHN": "1", "Z2_DESCR": "40",
+                    "Z3_SENSOR_CHN": "1", "Z3_DESCR": "24", "Z4_SENSOR_CHN": "1"})
+    assert v.zone_names() == {1: "Camera (1)", 2: "Camera (2)", 3: "Cucina", 4: "Z4"}
