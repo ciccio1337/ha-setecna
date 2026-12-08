@@ -7,11 +7,10 @@ Z{i}_FORCING, umidità Z{i}_RH/SET_RH se presente.
 from __future__ import annotations
 from homeassistant.components.climate import (
     ClimateEntity, ClimateEntityFeature, HVACMode, HVACAction, PRESET_NONE)
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import SetecnaExtraEntity
 from .model.catalog import ZONE_SET_MAX, ZONE_SET_MIN
 from .model.codec import d10, e10
@@ -23,12 +22,11 @@ _FORCING_TO_PRESET = {raw: PRESET_NONE if raw == FORCING_AUTOMATIC else label
 _PRESET_TO_FORCING = {preset: raw for raw, preset in _FORCING_TO_PRESET.items()}
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    view = SystemView(coord.data)
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    view = SystemView(data.coordinator.data)
     # solo le zone che regolano: le sonde di sola lettura non hanno setpoint
-    add(SetecnaZoneClimate(coord, sid, z, view.zone_has_humidity(z)) for z in view.regulated_zones())
+    add(SetecnaZoneClimate(data, z, view.zone_has_humidity(z)) for z in view.regulated_zones())
 
 
 class SetecnaZoneClimate(SetecnaExtraEntity, ClimateEntity):
@@ -42,9 +40,9 @@ class SetecnaZoneClimate(SetecnaExtraEntity, ClimateEntity):
     _attr_preset_modes = list(_FORCING_TO_PRESET.values())
     _enable_turn_on_off_backwards_compatibility = False
 
-    def __init__(self, coordinator, system_id: str, zone: int, has_humidity: bool) -> None:
-        name = SystemView(coordinator.data).zone_label(zone) or f"Zone {zone}"
-        super().__init__(coordinator, system_id, f"zone_{zone}", name)
+    def __init__(self, data: SetecnaData, zone: int, has_humidity: bool) -> None:
+        name = SystemView(data.coordinator.data).zone_label(zone) or f"Zone {zone}"
+        super().__init__(data, f"zone_{zone}", name)
         self._z = zone
         self._has_rh = has_humidity
         feats = ClimateEntityFeature.TARGET_TEMPERATURE_RANGE | ClimateEntityFeature.PRESET_MODE

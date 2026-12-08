@@ -1,10 +1,14 @@
 """Base entity Setecna."""
 from __future__ import annotations
+from typing import TYPE_CHECKING
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 from .coordinator import SetecnaCoordinator
 from .model.catalog import ParamDef
+
+if TYPE_CHECKING:
+    from .runtime import SetecnaData
 
 
 def system_device(system_id: str) -> DeviceInfo:
@@ -16,47 +20,43 @@ def system_device(system_id: str) -> DeviceInfo:
     )
 
 
-class SetecnaEntity(CoordinatorEntity[SetecnaCoordinator]):
-    """Base: lega un ParamDef al coordinator + device del sistema."""
-
-    def __init__(self, coordinator: SetecnaCoordinator, system_id: str, param: ParamDef) -> None:
-        super().__init__(coordinator)
-        self._param = param
-        self._sid = system_id
-        self._attr_unique_id = f"{system_id}_{param.key}"
-        self._attr_name = param.name
-        self._attr_device_info = system_device(system_id)
-
-    @property
-    def _raw(self) -> str | None:
-        return (self.coordinator.data or {}).get(self._param.key)
-
-    @property
-    def available(self) -> bool:
-        return super().available and self._raw is not None
-
-
 class SetecnaExtraEntity(CoordinatorEntity[SetecnaCoordinator]):
-    """Base per entità non legate a un singolo parametro (orologi, editor, calendario)."""
+    """Base: entità del sistema, con unique_id "<system_id>_<suffix>"."""
 
-    def __init__(self, coordinator: SetecnaCoordinator, system_id: str, suffix: str, name: str) -> None:
-        super().__init__(coordinator)
-        self._sid = system_id
-        self._attr_unique_id = f"{system_id}_{suffix}"
+    def __init__(self, data: SetecnaData, suffix: str, name: str) -> None:
+        super().__init__(data.coordinator)
+        self._sid = data.system_id
+        self._attr_unique_id = f"{data.system_id}_{suffix}"
         self._attr_name = name
-        self._attr_device_info = system_device(system_id)
+        self._attr_device_info = system_device(data.system_id)
 
     @property
     def _d(self) -> dict:
         return self.coordinator.data or {}
 
 
+class SetecnaEntity(SetecnaExtraEntity):
+    """Entità legata a un singolo parametro del catalogo (unique_id = sistema + chiave)."""
+
+    def __init__(self, data: SetecnaData, param: ParamDef) -> None:
+        super().__init__(data, param.key, param.name)
+        self._param = param
+
+    @property
+    def _raw(self) -> str | None:
+        return self._d.get(self._param.key)
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._raw is not None
+
+
 class EditorEntity(SetecnaExtraEntity):
     """Entità dell'editor orologi: si aggiorna anche quando cambia la bozza."""
 
-    def __init__(self, coordinator, system_id, suffix, name) -> None:
-        super().__init__(coordinator, system_id, suffix, name)
-        self._ed = coordinator.clock_editor
+    def __init__(self, data: SetecnaData, suffix: str, name: str) -> None:
+        super().__init__(data, suffix, name)
+        self._ed = data.editor
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

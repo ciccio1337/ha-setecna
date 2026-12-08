@@ -2,22 +2,20 @@
 from __future__ import annotations
 
 from homeassistant.components.image import ImageEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
 from .model.circuits import curve_info, render_svg
-from .const import CONF_SYSTEM_ID, DOMAIN
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import SetecnaExtraEntity
 from .model.system import SystemView
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    view = SystemView(coord.data)
-    add(CircuitCurveImage(hass, coord, sid, i, view.label(f"C{i}_DESCR") or str(i))
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    view = SystemView(data.coordinator.data)
+    add(CircuitCurveImage(hass, data, i, view.label(f"C{i}_DESCR") or str(i))
         for i in view.circuits())
 
 
@@ -27,8 +25,8 @@ class CircuitCurveImage(SetecnaExtraEntity, ImageEntity):
     _attr_content_type = "image/svg+xml"
     _attr_icon = "mdi:chart-bell-curve-cumulative"
 
-    def __init__(self, hass, coordinator, system_id, circuit: int, name: str) -> None:
-        SetecnaExtraEntity.__init__(self, coordinator, system_id, f"circuit_{circuit}_curve",
+    def __init__(self, hass, data: SetecnaData, circuit: int, name: str) -> None:
+        SetecnaExtraEntity.__init__(self, data, f"circuit_{circuit}_curve",
                                     f"Circuito {name} curva climatica")
         ImageEntity.__init__(self, hass)
         self._circuit = circuit

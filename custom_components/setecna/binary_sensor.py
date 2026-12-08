@@ -1,19 +1,16 @@
 """Binary sensor Setecna."""
 from __future__ import annotations
 from homeassistant.components.binary_sensor import BinarySensorEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry
 from .entity import SetecnaEntity
-from .model.catalog import build_param_map
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    pmap = build_param_map(coord.data or {})
-    add(SetecnaBinarySensor(coord, sid, p) for p in pmap.values() if p.entity_type == "binary_sensor")
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    pmap = data.params
+    add(SetecnaBinarySensor(data, p) for p in pmap.values() if p.entity_type == "binary_sensor")
 
 
 class SetecnaBinarySensor(SetecnaEntity, BinarySensorEntity):

@@ -83,3 +83,16 @@ async def test_write_fan_speed_as_integer(hass: HomeAssistant, portal) -> None:
                                    blocking=True)
     push.assert_awaited_with("D1_SPEED_LOW", "70")
     assert hass.states.get(eid).state == "70"
+
+
+async def test_catalog_built_once(hass: HomeAssistant, portal) -> None:
+    """Il catalogo si calcola una volta al setup e le piattaforme lo condividono."""
+    from unittest.mock import patch
+
+    import custom_components.setecna as integration
+    from custom_components.setecna.model import catalog
+
+    with patch.object(integration, "build_param_map", wraps=catalog.build_param_map) as build:
+        entry = await _setup(hass)
+    assert build.call_count == 1
+    assert entry.runtime_data.params.keys() == catalog.build_param_map(entry.runtime_data.coordinator.data).keys()

@@ -2,26 +2,24 @@
 from __future__ import annotations
 from datetime import datetime, timedelta
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 from .model.clocks import MODE_LABELS, segments
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import SetecnaExtraEntity
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    add(ClockCalendar(coord, sid, c, n) for c, n in coord.clock_editor.names.items())
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    add(ClockCalendar(data, c, n) for c, n in data.editor.names.items())
 
 
 class ClockCalendar(SetecnaExtraEntity, CalendarEntity):
     _attr_icon = "mdi:calendar-clock"
 
-    def __init__(self, coordinator, system_id, clock: int, name: str) -> None:
-        super().__init__(coordinator, system_id, f"clock_{clock}_calendar", f"Orologio {name}")
+    def __init__(self, data: SetecnaData, clock: int, name: str) -> None:
+        super().__init__(data, f"clock_{clock}_calendar", f"Orologio {name}")
         self._clock = clock
         self._label = name
 

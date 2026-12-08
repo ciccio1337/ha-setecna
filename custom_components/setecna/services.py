@@ -19,8 +19,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
 from .model.clocks import DAY_GROUPS, DAY_KEYS, KEY_TO_MODE, LABEL_TO_MODE, SLOTS, Slot, program_writes
 from .const import DOMAIN
-from .coordinator import SetecnaCoordinator
 from .model.system import SystemView
+from .runtime import SetecnaData
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,16 +55,16 @@ RESTORE_SCHEMA = vol.Schema({
 })
 
 
-def get_coordinator(hass: HomeAssistant, system_id: str | None) -> SetecnaCoordinator:
-    """Il coordinator del sistema richiesto (o l'unico configurato)."""
-    coords: list[SetecnaCoordinator] = list(hass.data.get(DOMAIN, {}).values())
+def get_system(hass: HomeAssistant, system_id: str | None) -> SetecnaData:
+    """I dati del sistema richiesto (o dell'unico configurato) fra quelli caricati."""
+    systems: list[SetecnaData] = [e.runtime_data for e in hass.config_entries.async_loaded_entries(DOMAIN)]
     if system_id:
-        coords = [c for c in coords if c.client.system_id == system_id]
-        if not coords:
+        systems = [s for s in systems if s.system_id == system_id]
+        if not systems:
             raise ServiceValidationError(f"Sistema Setecna '{system_id}' non configurato")
-    if len(coords) != 1:
+    if len(systems) != 1:
         raise ServiceValidationError("Indica system_id: ci sono più sistemi Setecna (o nessuno)")
-    return coords[0]
+    return systems[0]
 
 
 def _zone_indexes(data: dict) -> list[int]:
@@ -75,8 +75,8 @@ def async_register_services(hass: HomeAssistant) -> None:
     store: Store = Store(hass, STORE_VERSION, STORE_KEY)
 
     async def set_clock_program(call: ServiceCall) -> None:
-        coord = get_coordinator(hass, call.data.get("system_id"))
-        names = coord.clock_editor.names
+        system = get_system(hass, call.data.get("system_id"))
+        coord, names = system.coordinator, system.editor.names
         wanted = call.data["clock"].strip()
         clock = next((c for c, n in names.items() if n.casefold() == wanted.casefold()), None)
         if clock is None and wanted.isdigit() and int(wanted) in names:
@@ -96,8 +96,8 @@ def async_register_services(hass: HomeAssistant) -> None:
         return (await store.async_load()) or {}
 
     async def snapshot_save(call: ServiceCall) -> None:
-        coord = get_coordinator(hass, call.data.get("system_id"))
-        data = coord.data or {}
+        system = get_system(hass, call.data.get("system_id"))
+        data = system.coordinator.data or {}
         params: dict[str, str] = {}
         for i in _zone_indexes(data):
             for k in ZONE_KEYS:
@@ -114,7 +114,7 @@ def async_register_services(hass: HomeAssistant) -> None:
                 continue
             extra[eid] = {"state": st.state}
         snaps = await _load()
-        snaps[call.data["name"]] = {"ts": time.time(), "system_id": coord.client.system_id,
+        snaps[call.data["name"]] = {"ts": time.time(), "system_id": system.system_id,
                                     "params": params, "extra": extra}
         await store.async_save(snaps)
         _LOGGER.info("Setecna snapshot '%s' salvato: %d parametri, %d entità extra",
@@ -128,7 +128,7 @@ def async_register_services(hass: HomeAssistant) -> None:
             return
         if call.data["setecna"]:
             # snapshot salvati prima della 0.5.3 non hanno system_id: valgono per l'unico sistema
-            coord = get_coordinator(hass, call.data.get("system_id") or snap.get("system_id"))
+            coord = get_system(hass, call.data.get("system_id") or snap.get("system_id")).coordinator
             data = coord.data or {}
             changed = {k: v for k, v in snap["params"].items() if data.get(k) != v}
             await coord.async_push_many(changed)

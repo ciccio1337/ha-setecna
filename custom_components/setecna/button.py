@@ -2,10 +2,9 @@
 from __future__ import annotations
 import logging
 from homeassistant.components.button import ButtonEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import EditorEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -19,18 +18,17 @@ _APPLY = [
 ]
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    if coord.clock_editor.names:
-        ents: list[ButtonEntity] = [EditorApplyButton(coord, sid, *a) for a in _APPLY]
-        ents.append(EditorReloadButton(coord, sid))
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    if data.editor.names:
+        ents: list[ButtonEntity] = [EditorApplyButton(data, *a) for a in _APPLY]
+        ents.append(EditorReloadButton(data))
         add(ents)
 
 
 class EditorApplyButton(EditorEntity, ButtonEntity):
-    def __init__(self, coordinator, system_id, target, suffix, name, icon) -> None:
-        super().__init__(coordinator, system_id, f"clock_editor_{suffix}", name)
+    def __init__(self, data: SetecnaData, target, suffix, name, icon) -> None:
+        super().__init__(data, f"clock_editor_{suffix}", name)
         self._target = target
         self._attr_icon = icon
 
@@ -43,8 +41,8 @@ class EditorApplyButton(EditorEntity, ButtonEntity):
 class EditorReloadButton(EditorEntity, ButtonEntity):
     _attr_icon = "mdi:undo"
 
-    def __init__(self, coordinator, system_id) -> None:
-        super().__init__(coordinator, system_id, "clock_editor_reload", "Editor orologi annulla modifiche")
+    def __init__(self, data: SetecnaData) -> None:
+        super().__init__(data, "clock_editor_reload", "Editor orologi annulla modifiche")
 
     async def async_press(self) -> None:
         self._ed.reload()

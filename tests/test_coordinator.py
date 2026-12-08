@@ -44,7 +44,7 @@ async def test_written_value_survives_early_poll(hass: HomeAssistant, portal, cl
     """Il polling che arriva prima che il controller applichi il comando non lo 'annulla'."""
     raw, _ = portal
     entry = await setup_integration(hass)
-    coord = hass.data[DOMAIN][entry.entry_id]
+    coord = entry.runtime_data.coordinator
     eid = _eid(hass, "number", "Z1_SET_CW")
     before = float(hass.states.get(eid).state)
     await _set_number(hass, eid, before + 1)
@@ -62,7 +62,7 @@ async def test_written_value_survives_early_poll(hass: HomeAssistant, portal, cl
 async def test_unapplied_write_reverts_after_ttl(hass: HomeAssistant, portal, clock) -> None:
     """Se il controller scarta il comando, dopo PENDING_TTL si torna al valore reale."""
     entry = await setup_integration(hass)
-    coord = hass.data[DOMAIN][entry.entry_id]
+    coord = entry.runtime_data.coordinator
     eid = _eid(hass, "number", "Z1_SET_CW")
     before = float(hass.states.get(eid).state)
     await _set_number(hass, eid, before + 1)
@@ -89,7 +89,7 @@ async def test_push_many_keeps_what_was_written(hass: HomeAssistant, portal) -> 
     """Errore a metà di più scritture: le prime restano (sono già sulla centralina)."""
     _, push = portal
     entry = await setup_integration(hass)
-    coord = hass.data[DOMAIN][entry.entry_id]
+    coord = entry.runtime_data.coordinator
     push.side_effect = [None, SetecnaApiError("timeout")]
     with patch.object(coord_mod, "PUSH_INTERVAL", 0), pytest.raises(HomeAssistantError):
         await coord.async_push_many({"Z1_SET_CW": "230", "Z1_SET_EW": "170"})
@@ -101,7 +101,7 @@ async def test_network_error_marks_unavailable(hass: HomeAssistant, portal) -> N
     from custom_components.setecna.api import SetecnaClient
 
     entry = await setup_integration(hass)
-    coord = hass.data[DOMAIN][entry.entry_id]
+    coord = entry.runtime_data.coordinator
     with patch.object(SetecnaClient, "fetch", side_effect=SetecnaApiError("timeout")):
         await coord.async_refresh()
     assert coord.last_update_success is False
@@ -112,7 +112,7 @@ async def test_auth_error_starts_reauth(hass: HomeAssistant, portal) -> None:
     from custom_components.setecna.api import SetecnaClient
 
     entry = await setup_integration(hass)
-    coord = hass.data[DOMAIN][entry.entry_id]
+    coord = entry.runtime_data.coordinator
     with patch.object(SetecnaClient, "fetch", side_effect=SetecnaAuthError("password cambiata")):
         await coord.async_refresh()
         await hass.async_block_till_done()

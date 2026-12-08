@@ -6,28 +6,26 @@ prossima ricorrenza e, quando la imposti, l'anno viene ignorato.
 from __future__ import annotations
 from datetime import date
 from homeassistant.components.date import DateEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 from .model.clocks import SEASON_SLOTS, SeasonSlot, decode_season, encode_season, season_date, season_key
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import SetecnaExtraEntity
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    add(SeasonDate(coord, sid, n) for n in SEASON_SLOTS)
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    add(SeasonDate(data, n) for n in SEASON_SLOTS)
 
 
 class SeasonDate(SetecnaExtraEntity, DateEntity):
     _attr_icon = "mdi:calendar-star"
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, coordinator, system_id, n: int) -> None:
-        super().__init__(coordinator, system_id, f"season_slot_{n}_date", f"Calendario stagionale {n} data")
+    def __init__(self, data: SetecnaData, n: int) -> None:
+        super().__init__(data, f"season_slot_{n}_date", f"Calendario stagionale {n} data")
         self._key = season_key(n)
 
     @property

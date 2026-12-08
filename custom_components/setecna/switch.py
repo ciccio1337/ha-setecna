@@ -1,32 +1,30 @@
 """Switch Setecna: calendario stagionale (abilitazione, ACS e VMC per slot)."""
 from __future__ import annotations
 from homeassistant.components.switch import SwitchEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .model.clocks import SEASON_SLOTS, SeasonSlot, decode_season, encode_season, season_key
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .entity import SetecnaExtraEntity
 
 ENABLE_KEY = "P_CALENDAR_ENABLE"
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    ents: list[SwitchEntity] = [SeasonEnableSwitch(coord, sid)]
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    ents: list[SwitchEntity] = [SeasonEnableSwitch(data)]
     for n in SEASON_SLOTS:
-        ents += [SeasonFlagSwitch(coord, sid, n, "acs"), SeasonFlagSwitch(coord, sid, n, "vmc")]
+        ents += [SeasonFlagSwitch(data, n, "acs"), SeasonFlagSwitch(data, n, "vmc")]
     add(ents)
 
 
 class SeasonEnableSwitch(SetecnaExtraEntity, SwitchEntity):
     _attr_icon = "mdi:calendar-sync"
 
-    def __init__(self, coordinator, system_id) -> None:
-        super().__init__(coordinator, system_id, "season_calendar_enable", "Calendario stagionale")
+    def __init__(self, data: SetecnaData) -> None:
+        super().__init__(data, "season_calendar_enable", "Calendario stagionale")
 
     @property
     def available(self) -> bool:
@@ -48,9 +46,9 @@ class SeasonFlagSwitch(SetecnaExtraEntity, SwitchEntity):
 
     _attr_entity_category = EntityCategory.CONFIG
 
-    def __init__(self, coordinator, system_id, n: int, flag: str) -> None:
+    def __init__(self, data: SetecnaData, n: int, flag: str) -> None:
         label = {"acs": "ACS", "vmc": "VMC"}[flag]
-        super().__init__(coordinator, system_id, f"season_slot_{n}_{flag}",
+        super().__init__(data, f"season_slot_{n}_{flag}",
                          f"Calendario stagionale {n} {label}")
         self._key = season_key(n)
         self._flag = flag

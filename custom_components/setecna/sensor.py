@@ -1,26 +1,23 @@
 """Sensori Setecna."""
 from __future__ import annotations
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
-from .const import DOMAIN, CONF_SYSTEM_ID
+from .runtime import SetecnaConfigEntry, SetecnaData
 from .model.clocks import DAY_LABELS, MODE_LABELS, next_change, scheduled_mode, week_program
 from .entity import EditorEntity, SetecnaEntity, SetecnaExtraEntity
-from .model.catalog import build_param_map
 from .model.codec import TIMESTAMP
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
-    coord = hass.data[DOMAIN][entry.entry_id]
-    sid = entry.data[CONF_SYSTEM_ID]
-    pmap = build_param_map(coord.data or {})
-    ents: list[SensorEntity] = [SetecnaSensor(coord, sid, p) for p in pmap.values() if p.entity_type == "sensor"]
-    names = coord.clock_editor.names
-    ents += [ClockNextChangeSensor(coord, sid, c, n) for c, n in names.items()]
+async def async_setup_entry(hass: HomeAssistant, entry: SetecnaConfigEntry, add: AddEntitiesCallback) -> None:
+    data = entry.runtime_data
+    pmap = data.params
+    ents: list[SensorEntity] = [SetecnaSensor(data, p) for p in pmap.values() if p.entity_type == "sensor"]
+    names = data.editor.names
+    ents += [ClockNextChangeSensor(data, c, n) for c, n in names.items()]
     if names:
-        ents.append(EditorStatusSensor(coord, sid))
+        ents.append(EditorStatusSensor(data))
     add(ents)
 
 
@@ -30,8 +27,8 @@ class ClockNextChangeSensor(SetecnaExtraEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.TIMESTAMP
     _attr_icon = "mdi:clock-end"
 
-    def __init__(self, coordinator, system_id, clock: int, name: str) -> None:
-        super().__init__(coordinator, system_id, f"clock_{clock}_next_change",
+    def __init__(self, data: SetecnaData, clock: int, name: str) -> None:
+        super().__init__(data, f"clock_{clock}_next_change",
                          f"Orologio {name} prossimo cambio")
         self._clock = clock
 
@@ -59,8 +56,8 @@ class EditorStatusSensor(EditorEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = ["allineato", "modifiche da applicare"]
 
-    def __init__(self, coordinator, system_id) -> None:
-        super().__init__(coordinator, system_id, "clock_editor_status", "Editor orologi stato")
+    def __init__(self, data: SetecnaData) -> None:
+        super().__init__(data, "clock_editor_status", "Editor orologi stato")
 
     @property
     def icon(self):
@@ -85,8 +82,8 @@ class EditorStatusSensor(EditorEntity, SensorEntity):
 
 
 class SetecnaSensor(SetecnaEntity, SensorEntity):
-    def __init__(self, coordinator, system_id, param) -> None:
-        super().__init__(coordinator, system_id, param)
+    def __init__(self, data: SetecnaData, param) -> None:
+        super().__init__(data, param)
         self._attr_device_class = param.device_class
         self._attr_native_unit_of_measurement = param.unit
         self._attr_state_class = param.state_class
