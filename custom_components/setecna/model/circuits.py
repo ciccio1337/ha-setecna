@@ -13,7 +13,8 @@ from __future__ import annotations
 
 from html import escape
 
-MISSING = ("32768", "32769")
+from .codec import d10, s16
+from .system import SUMMER, WINTER, SystemView
 
 MODE_LABELS = ["off", "antigelo", "economy", "comfort"]
 MODE_OPTIONS = MODE_LABELS + [f"{m} (forzato)" for m in MODE_LABELS]
@@ -28,37 +29,11 @@ REG_TYPES.update({z: f"da zona {z - 7}" for z in range(8, 40)})
 WINTER_X = [("M", -10), ("0", 0), ("10", 10), ("20", 20)]
 SUMMER_X = [("10", 10), ("20", 20), ("30", 30), ("40", 40)]
 CURVE_KEYS = {
-    ("winter", "comfort"): ("CCWC", WINTER_X), ("winter", "economy"): ("CCWE", WINTER_X),
-    ("summer", "comfort"): ("CCSC", SUMMER_X), ("summer", "economy"): ("CCSE", SUMMER_X),
+    (WINTER, "comfort"): ("CCWC", WINTER_X), (WINTER, "economy"): ("CCWE", WINTER_X),
+    (SUMMER, "comfort"): ("CCSC", SUMMER_X), (SUMMER, "economy"): ("CCSE", SUMMER_X),
 }
-SEASON_LABEL = {"winter": "inverno", "summer": "estate"}
+SEASON_LABEL = {WINTER: "inverno", SUMMER: "estate"}
 LEVEL_LABEL = {"comfort": "comfort", "economy": "economy"}
-
-
-def s16(raw) -> int | None:
-    try:
-        v = int(raw)
-    except (TypeError, ValueError):
-        return None
-    return v - 65536 if v >= 32768 else v
-
-
-def d10(raw) -> float | None:
-    """Temperatura D10 con segno; None se sonda assente."""
-    if raw is None or str(raw) in MISSING:
-        return None
-    v = s16(raw)
-    return None if v is None else round(v / 10, 1)
-
-
-def e10(value) -> str:
-    """Inverso di d10: decimi con segno, int16 in complemento a due come il portale."""
-    v = int(round(float(value) * 10))
-    return str(v + 65536 if v < 0 else v)
-
-
-def circuits_present(raw: dict) -> list[int]:
-    return [i for i in range(1, 9) if raw.get(f"C{i}_XREF", "0") not in ("0", "", None)]
 
 
 def mode_label(raw) -> str | None:
@@ -86,10 +61,6 @@ def reg_type(raw) -> str | None:
         return None
 
 
-def season(raw: dict) -> str:
-    return "summer" if raw.get("GLOBAL_SEASON") == "1" else "winter"
-
-
 def curve_param_keys(i: int, season_: str, level: str) -> list[tuple[str, int]]:
     prefix, xs = CURVE_KEYS[(season_, level)]
     return [(f"C{i}_{prefix}_{suf}", x) for suf, x in xs]
@@ -99,7 +70,7 @@ def curve(raw: dict, i: int, season_: str, level: str) -> list[tuple[float, floa
     """Punti (T esterna, T mandata) della curva; punto fisso → linea piatta al primo valore."""
     pts = [(x, d10(raw.get(k))) for k, x in curve_param_keys(i, season_, level)]
     pts = [(x, y) for x, y in pts if y is not None]
-    typ = s16(raw.get(f"C{i}_{'CCW' if season_ == 'winter' else 'CCS'}_TYPE"))
+    typ = s16(raw.get(_type_key(i, season_)))
     if typ == 0 and pts:
         return [(pts[0][0], pts[0][1]), (pts[-1][0], pts[0][1])]
     return pts
@@ -120,17 +91,21 @@ def interpolate(points: list[tuple[float, float]], x: float) -> float | None:
     return None
 
 
+def _type_key(i: int, season_: str) -> str:
+    return f"C{i}_{'CCW' if season_ == WINTER else 'CCS'}_TYPE"
+
+
 def correction(raw: dict, i: int, season_: str) -> float:
-    return d10(raw.get(f"C{i}_{'WINTER' if season_ == 'winter' else 'SUMMER'}_CORR")) or 0.0
+    return d10(raw.get(f"C{i}_{'WINTER' if season_ == WINTER else 'SUMMER'}_CORR")) or 0.0
 
 
 def curve_info(raw: dict, i: int) -> dict:
     """Riassunto per attributi e grafico: curva della stagione attiva e punto di lavoro."""
-    se = season(raw)
+    se = SystemView(raw).season
     text = d10(raw.get("GLOBAL_T_EXT"))
     corr = correction(raw, i, se)
     out = {"stagione": SEASON_LABEL[se], "temperatura_esterna": text, "correzione": corr,
-           "tipo_regolazione": reg_type(raw.get(f"C{i}_{'CCW' if se == 'winter' else 'CCS'}_TYPE")),
+           "tipo_regolazione": reg_type(raw.get(_type_key(i, se))),
            "set_mandata": d10(raw.get(f"C{i}_SET")), "mandata": d10(raw.get(f"C{i}_TEMP")),
            "modo": mode_label(raw.get(f"C{i}_MODE"))}
     for lvl in ("comfort", "economy"):
@@ -149,8 +124,8 @@ _COL = {"comfort": "#e8833a", "economy": "#3a9d6b", "axis": "#8a8f98", "now": "#
 
 def render_svg(raw: dict, i: int, name: str) -> bytes:
     info = curve_info(raw, i)
-    se = season(raw)
-    xmin, xmax = (-15, 25) if se == "winter" else (5, 45)
+    se = SystemView(raw).season
+    xmin, xmax = (-15, 25) if se == WINTER else (5, 45)
     curves = {lvl: curve(raw, i, se, lvl) for lvl in ("comfort", "economy")}
     corr = info["correzione"]
     ys = [y + corr for pts in curves.values() for _, y in pts]

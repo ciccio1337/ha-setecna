@@ -21,7 +21,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
-CLOCK_IDS = range(1, 9)
+from .system import SystemView
+
 DAYS = 7
 SLOTS = 6
 
@@ -84,12 +85,14 @@ def encode_slot(slot: Slot) -> str:
     return str(slot.mode * 2048 + slot.at.hour * 64 + slot.at.minute)
 
 
-def clock_present(raw: dict, clock: int) -> bool:
-    return raw.get(f"MT{clock}_XREF", "0") not in ("0", None, "")
-
-
-def clocks_present(raw: dict) -> list[int]:
-    return [c for c in CLOCK_IDS if clock_present(raw, c)]
+def clock_names(raw: dict) -> dict[int, str]:
+    """Nome di ogni orologio presente, dal descrittore MTx_DESCR (resi univoci)."""
+    view = SystemView(raw)
+    names = {c: view.label(f"MT{c}_DESCR") or f"Orologio {c}" for c in view.clocks()}
+    seen: dict[str, int] = {}
+    for n in names.values():
+        seen[n] = seen.get(n, 0) + 1
+    return {c: (n if seen[n] == 1 else f"{n} ({c})") for c, n in names.items()}
 
 
 def day_slots(raw: dict, clock: int, day: int) -> list[Slot]:

@@ -6,7 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
-from .clocks import MODE_LABELS, segments
+from .model.clocks import MODE_LABELS, segments
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import SetecnaExtraEntity
 

@@ -5,14 +5,14 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from .clocks import (
+from .model.clocks import (
     DAY_LABELS, LABEL_TO_MODE, MODE_LABELS, SEASON_CLIMA, SEASON_CLIMA_OPTIONS,
     SEASON_SLOTS, SEASON_UNUSED, SLOT_MODE_OPTIONS, SLOTS, SeasonSlot,
     decode_season, encode_season, season_key,
 )
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import EditorEntity, SetecnaEntity, SetecnaExtraEntity
-from .params import build_param_map, display_value, command_value
+from .model.catalog import build_param_map
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
@@ -34,11 +34,10 @@ class SetecnaSelect(SetecnaEntity, SelectEntity):
 
     @property
     def current_option(self):
-        raw = self._raw
-        return None if raw is None else display_value(self._param, raw)
+        return self._param.decode(self._raw)
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_push(self._param.key, command_value(self._param, option))
+        await self.coordinator.async_push(self._param.key, self._param.encode(option))
 
 
 # --------------------------------------------------------------- editor orologi

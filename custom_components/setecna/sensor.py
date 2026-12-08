@@ -6,9 +6,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 from .const import DOMAIN, CONF_SYSTEM_ID
-from .clocks import DAY_LABELS, MODE_LABELS, next_change, scheduled_mode, week_program
+from .model.clocks import DAY_LABELS, MODE_LABELS, next_change, scheduled_mode, week_program
 from .entity import EditorEntity, SetecnaEntity, SetecnaExtraEntity
-from .params import build_param_map, display_value
+from .model.catalog import build_param_map
+from .model.codec import TIMESTAMP
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
@@ -91,14 +92,10 @@ class SetecnaSensor(SetecnaEntity, SensorEntity):
         self._attr_state_class = param.state_class
         if param.options:
             self._attr_options = list(param.options)
-        elif param.transform == "enum" and param.enum_map:
-            self._attr_options = list(dict.fromkeys(param.enum_map.values()))
 
     @property
     def native_value(self):
-        raw = self._raw
-        if raw is None:
-            return None
-        if self._param.transform == "timestamp":
-            return dt_util.parse_datetime(raw)
-        return display_value(self._param, raw)
+        value = self._param.decode(self._raw)
+        if value is not None and self._param.codec is TIMESTAMP:
+            return dt_util.parse_datetime(value)
+        return value

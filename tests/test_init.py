@@ -72,3 +72,14 @@ async def test_set_clock_program_service(hass: HomeAssistant, portal) -> None:
     assert writes.get("MT100", raw["MT100"]) == str(3 * 2048 + 6 * 64 + 30)
     assert writes.get("MT101", raw["MT101"]) == str(2 * 2048 + 22 * 64)
     assert all(k.startswith("MT10") for k in writes)  # solo lunedì dell'orologio 1
+
+
+async def test_write_fan_speed_as_integer(hass: HomeAssistant, portal) -> None:
+    """Le portate (byte 0-253) vanno inviate intere: HA passa sempre un float (70.0)."""
+    _, push = portal
+    await _setup(hass)
+    eid = _eid(hass, "number", "D1_SPEED_LOW")
+    await hass.services.async_call("number", "set_value", {"entity_id": eid, "value": 70},
+                                   blocking=True)
+    push.assert_awaited_with("D1_SPEED_LOW", "70")
+    assert hass.states.get(eid).state == "70"

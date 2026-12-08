@@ -17,10 +17,10 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
-from .clocks import DAY_GROUPS, DAY_KEYS, KEY_TO_MODE, LABEL_TO_MODE, SLOTS, Slot, program_writes
+from .model.clocks import DAY_GROUPS, DAY_KEYS, KEY_TO_MODE, LABEL_TO_MODE, SLOTS, Slot, program_writes
 from .const import DOMAIN
 from .coordinator import SetecnaCoordinator
-from .params import zone_regulated
+from .model.system import SystemView
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -68,8 +68,7 @@ def get_coordinator(hass: HomeAssistant, system_id: str | None) -> SetecnaCoordi
 
 
 def _zone_indexes(data: dict) -> list[int]:
-    return [i for i in range(1, 33) if data.get(f"Z{i}_SENSOR_CHN", "0") not in ("0", None, "")
-            and f"Z{i}_FORCING" in data and zone_regulated(data, i)]
+    return [i for i in SystemView(data).regulated_zones() if f"Z{i}_FORCING" in data]
 
 
 def async_register_services(hass: HomeAssistant) -> None:

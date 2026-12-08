@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import SetecnaEntity
-from .params import build_param_map, display_value
+from .model.catalog import build_param_map
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
@@ -19,5 +19,4 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEnt
 class SetecnaBinarySensor(SetecnaEntity, BinarySensorEntity):
     @property
     def is_on(self):
-        raw = self._raw
-        return None if raw is None else display_value(self._param, raw)
+        return self._param.decode(self._raw)

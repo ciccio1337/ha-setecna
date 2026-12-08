@@ -5,7 +5,7 @@ from homeassistant.components.time import TimeEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from .clocks import SLOTS
+from .model.clocks import SLOTS
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import EditorEntity
 

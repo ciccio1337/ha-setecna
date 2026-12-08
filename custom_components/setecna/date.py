@@ -11,7 +11,7 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
-from .clocks import SEASON_SLOTS, SeasonSlot, decode_season, encode_season, season_date, season_key
+from .model.clocks import SEASON_SLOTS, SeasonSlot, decode_season, encode_season, season_date, season_key
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import SetecnaExtraEntity
 

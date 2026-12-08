@@ -3,8 +3,7 @@ from datetime import date, datetime, time
 
 import pytest
 
-from custom_components.setecna import clocks as K
-from custom_components.setecna.clock_editor import clock_names
+from custom_components.setecna.model import clocks as K
 from .common import load_raw
 
 
@@ -42,7 +41,7 @@ def test_program_writes_only_changes():
 
 
 def test_snapshot_clocks(raw):
-    assert clock_names(raw) == {1: "Zona giorno", 2: "Zona notte", 3: "Bagno", 4: "VMC",
+    assert K.clock_names(raw) == {1: "Zona giorno", 2: "Zona notte", 3: "Bagno", 4: "VMC",
                                 5: "Studio", 6: "Fancoil Taverna", 7: "Fancoil Magaz"}
     prog = K.week_program(raw, 1)
     assert list(prog) == K.DAY_LABELS

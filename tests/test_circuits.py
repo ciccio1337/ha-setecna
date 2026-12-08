@@ -1,7 +1,9 @@
 """Circuiti di mandata: decodifica valori, curve climatiche, grafico."""
 import pytest
 
-from custom_components.setecna import circuits as C
+from custom_components.setecna.model import circuits as C
+from custom_components.setecna.model.codec import d10, s16
+from custom_components.setecna.model.system import SystemView
 from .common import load_raw
 
 
@@ -14,14 +16,14 @@ def raw():
     ("0", 0), ("150", 150), ("65535", -1), ("32770", -32766), (None, None), ("x", None),
 ])
 def test_s16(value, expected):
-    assert C.s16(value) == expected
+    assert s16(value) == expected
 
 
 @pytest.mark.parametrize("value, expected", [
     ("215", 21.5), ("65486", -5.0), ("32768", None), ("32769", None), (None, None),
 ])
 def test_d10(value, expected):
-    assert C.d10(value) == expected
+    assert d10(value) == expected
 
 
 @pytest.mark.parametrize("value, expected", [
@@ -73,11 +75,11 @@ def test_curve_keys():
 
 
 def test_snapshot_circuits(raw):
-    assert C.circuits_present(raw) == [1, 2, 3, 4]
-    assert C.season(raw) == "winter"
+    assert SystemView(raw).circuits() == [1, 2, 3, 4]
+    assert SystemView(raw).season == "winter"
     info = C.curve_info(raw, 2)
     assert info["stagione"] == "inverno"
-    assert info["temperatura_esterna"] == C.d10(raw["GLOBAL_T_EXT"])
+    assert info["temperatura_esterna"] == d10(raw["GLOBAL_T_EXT"])
     assert len(info["curva_comfort"]) == 4
     # punto di lavoro = curva interpolata + correzione
     pts = C.curve(raw, 2, "winter", "comfort")

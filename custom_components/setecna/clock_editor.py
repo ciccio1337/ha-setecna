@@ -10,22 +10,10 @@ from __future__ import annotations
 from datetime import time
 from typing import Callable
 
-from .clocks import (
-    DAY_GROUPS, DAYS, MODE_COMFORT, MODE_UNUSED, SLOTS, Slot,
-    clocks_present, day_slots, program_writes,
+from .model.clocks import (
+    DAY_GROUPS, MODE_COMFORT, MODE_UNUSED, SLOTS, Slot,
+    clock_names, day_slots, program_writes,
 )
-from .params import descr_label
-
-
-def clock_names(raw: dict) -> dict[int, str]:
-    """Nome di ogni orologio presente, dal descrittore MTx_DESCR (univoco)."""
-    names: dict[int, str] = {}
-    for c in clocks_present(raw):
-        names[c] = descr_label(raw, f"MT{c}_DESCR") or f"Orologio {c}"
-    seen: dict[str, int] = {}
-    for n in names.values():
-        seen[n] = seen.get(n, 0) + 1
-    return {c: (n if seen[n] == 1 else f"{n} ({c})") for c, n in names.items()}
 
 
 class ClockEditor:
@@ -110,4 +98,4 @@ class ClockEditor:
         return len(writes)
 
 
-__all__ = ["ClockEditor", "clock_names", "DAYS"]
+__all__ = ["ClockEditor"]

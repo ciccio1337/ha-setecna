@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .const import DOMAIN, CONF_SYSTEM_ID
 from .entity import SetecnaEntity
-from .params import build_param_map, display_value, command_value
+from .model.catalog import build_param_map
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
@@ -28,8 +28,7 @@ class SetecnaNumber(SetecnaEntity, NumberEntity):
 
     @property
     def native_value(self):
-        raw = self._raw
-        return None if raw is None else display_value(self._param, raw)
+        return self._param.decode(self._raw)
 
     async def async_set_native_value(self, value: float) -> None:
-        await self.coordinator.async_push(self._param.key, command_value(self._param, value))
+        await self.coordinator.async_push(self._param.key, self._param.encode(value))

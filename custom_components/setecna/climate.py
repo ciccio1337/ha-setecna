@@ -5,73 +5,57 @@ banda comfort/economy stagionale (estate=CS/ES, inverno=EW/CW), preset da
 Z{i}_FORCING, umidità Z{i}_RH/SET_RH se presente.
 """
 from __future__ import annotations
-import logging
 from homeassistant.components.climate import (
     ClimateEntity, ClimateEntityFeature, HVACMode, HVACAction, PRESET_NONE)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
-from .circuits import d10, e10
 from .const import DOMAIN, CONF_SYSTEM_ID
-from .params import build_param_map, zone_label
+from .entity import SetecnaExtraEntity
+from .model.catalog import ZONE_SET_MAX, ZONE_SET_MIN
+from .model.codec import d10, e10
+from .model.system import FORCING, FORCING_AUTOMATIC, FORCING_OFF, SystemView
 
-_LOGGER = logging.getLogger(__name__)
-PRESET_FORCED_OFF = "forced off"
-PRESET_FORCED_ECONOMY = "forced economy"
-PRESET_FORCED_COMFORT = "forced comfort"
-_FORCING_TO_PRESET = {"1": PRESET_FORCED_OFF, "2": PRESET_FORCED_ECONOMY,
-                      "3": PRESET_FORCED_COMFORT, "0": PRESET_NONE}
-_PRESET_TO_FORCING = {PRESET_FORCED_OFF: "1", PRESET_FORCED_ECONOMY: "2",
-                      PRESET_FORCED_COMFORT: "3", PRESET_NONE: "0"}
+# preset = forzatura della zona (stesse etichette del select Z{i}_FORCING), "none" = automatico
+_FORCING_TO_PRESET = {raw: PRESET_NONE if raw == FORCING_AUTOMATIC else label
+                      for raw, label in FORCING.items()}
+_PRESET_TO_FORCING = {preset: raw for raw, preset in _FORCING_TO_PRESET.items()}
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
     coord = hass.data[DOMAIN][entry.entry_id]
     sid = entry.data[CONF_SYSTEM_ID]
-    pmap = build_param_map(coord.data or {})
+    view = SystemView(coord.data)
     # solo le zone che regolano: le sonde di sola lettura non hanno setpoint
-    zones = sorted({p.zone for p in pmap.values() if p.zone and f"Z{p.zone}_ZONE_SET" in pmap})
-    has_rh = {z: f"Z{z}_RH" in pmap for z in zones}
-    add(SetecnaZoneClimate(coord, sid, z, has_rh[z]) for z in zones)
+    add(SetecnaZoneClimate(coord, sid, z, view.zone_has_humidity(z)) for z in view.regulated_zones())
 
 
-class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
+class SetecnaZoneClimate(SetecnaExtraEntity, ClimateEntity):
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_target_temperature_step = 0.5
-    _attr_min_temp = 15
-    _attr_max_temp = 30
+    _attr_min_temp = ZONE_SET_MIN
+    _attr_max_temp = ZONE_SET_MAX
     _attr_min_humidity = 45
     _attr_max_humidity = 75
     _attr_hvac_modes = [HVACMode.HEAT, HVACMode.COOL, HVACMode.OFF]
-    _attr_preset_modes = [PRESET_NONE, PRESET_FORCED_OFF, PRESET_FORCED_ECONOMY, PRESET_FORCED_COMFORT]
+    _attr_preset_modes = list(_FORCING_TO_PRESET.values())
     _enable_turn_on_off_backwards_compatibility = False
 
     def __init__(self, coordinator, system_id: str, zone: int, has_humidity: bool) -> None:
-        super().__init__(coordinator)
-        self._sid = system_id
+        name = SystemView(coordinator.data).zone_label(zone) or f"Zone {zone}"
+        super().__init__(coordinator, system_id, f"zone_{zone}", name)
         self._z = zone
         self._has_rh = has_humidity
-        self._attr_unique_id = f"{system_id}_zone_{zone}"
-        self._attr_name = zone_label(coordinator.data or {}, zone) or f"Zone {zone}"
         feats = ClimateEntityFeature.TARGET_TEMPERATURE_RANGE | ClimateEntityFeature.PRESET_MODE
         if has_humidity:
             feats |= ClimateEntityFeature.TARGET_HUMIDITY
         self._attr_supported_features = feats
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, system_id)}, manufacturer="Setecna",
-            model="REG system", name=f"Setecna {system_id}")
 
     # --- helpers ---
     @property
-    def _d(self) -> dict:
-        return self.coordinator.data or {}
-
-    @property
     def _summer(self) -> bool:
-        return self._d.get("GLOBAL_SEASON") == "1"
+        return SystemView(self._d).is_summer
 
     def _k(self, suffix: str) -> str:
         return f"Z{self._z}_{suffix}"
@@ -112,14 +96,9 @@ class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
         return HVACMode.COOL if self._summer else HVACMode.HEAT
 
     # --- deumidifica (PATCH 2026-09-03) ---
-    # Z{i}_DEUM codifica il deumidificatore associato: nibble basso = indice D per la
-    # deumidificazione, nibble alto = indice D per l'integrazione (es. 17 = D1/D1, 51 = D3/D3).
     @property
     def _deum_index(self) -> int:
-        try:
-            return int(self._d.get(self._k("DEUM")) or 0) & 0x0F
-        except (TypeError, ValueError):
-            return 0
+        return SystemView(self._d).zone_dehumidifier(self._z)
 
     @property
     def _dehumidifying(self) -> bool:
@@ -172,12 +151,10 @@ class SetecnaZoneClimate(CoordinatorEntity, ClimateEntity):
             await self._push(self._k("SET_RH"), e10(humidity))
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
-        await self._push(self._k("FORCING"), _PRESET_TO_FORCING.get(preset_mode, "0"))
+        await self._push(self._k("FORCING"), _PRESET_TO_FORCING.get(preset_mode, FORCING_AUTOMATIC))
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         # Il modo riscaldamento/raffrescamento segue la stagione del sistema
         # (non comandabile per-zona). OFF = preset "forced off".
-        if hvac_mode == HVACMode.OFF:
-            await self._push(self._k("FORCING"), "1")
-        else:
-            await self._push(self._k("FORCING"), "0")
+        await self._push(self._k("FORCING"),
+                         FORCING_OFF if hvac_mode == HVACMode.OFF else FORCING_AUTOMATIC)

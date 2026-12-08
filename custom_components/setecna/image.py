@@ -7,18 +7,18 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .circuits import circuits_present, curve_info, render_svg
+from .model.circuits import curve_info, render_svg
 from .const import CONF_SYSTEM_ID, DOMAIN
 from .entity import SetecnaExtraEntity
-from .params import descr_label
+from .model.system import SystemView
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, add: AddEntitiesCallback) -> None:
     coord = hass.data[DOMAIN][entry.entry_id]
     sid = entry.data[CONF_SYSTEM_ID]
-    raw = coord.data or {}
-    add(CircuitCurveImage(hass, coord, sid, i, descr_label(raw, f"C{i}_DESCR") or str(i))
-        for i in circuits_present(raw))
+    view = SystemView(coord.data)
+    add(CircuitCurveImage(hass, coord, sid, i, view.label(f"C{i}_DESCR") or str(i))
+        for i in view.circuits())
 
 
 class CircuitCurveImage(SetecnaExtraEntity, ImageEntity):
